@@ -62,7 +62,11 @@
         </nav>
     </section>
     <div class="sitemap-summary" id="sitemap-summary" aria-live="polite"><span class="sitemap-stat"><i class="fa-solid fa-spinner fa-spin"></i> جارٍ تحميل الصفحات</span></div>
-    <div id="sitemap-content" aria-live="polite"><p class="sitemap-loading">يتم تجهيز خريطة الموقع...</p></div>
+    <div id="sitemap-content" aria-live="polite">
+    <!-- GENERATED-SITEMAP-LINKS:START -->
+    <p class="sitemap-loading">يتم تجهيز خريطة الموقع...</p>
+    <!-- GENERATED-SITEMAP-LINKS:END -->
+    </div>
 </main>
 <footer id="main-footer">
     <div class="container">
@@ -132,8 +136,11 @@
         const urls = [...documentXml.querySelectorAll('url loc')].map(node => { const pathname = new URL(node.textContent.trim()).pathname; return pathname.startsWith('/tools-dz') ? (pathname.slice(9) || '/') : pathname; });
         render(urls, tools);
     }).catch(() => {
-        content.innerHTML = '<p class="sitemap-error">تعذر تحميل خريطة الصفحات حاليًا. يمكنك المحاولة مجددًا بعد تحديث الصفحة.</p>';
-        summary.innerHTML = '';
+        const staticLinks = content.querySelectorAll('a[href]');
+        if (!staticLinks.length) {
+            content.innerHTML = '<p class="sitemap-error">تعذر تحميل خريطة الصفحات حاليًا. يمكنك المحاولة مجددًا بعد تحديث الصفحة.</p>';
+        }
+        summary.innerHTML = '<span class="sitemap-stat">تعذر تحديث الإحصاءات؛ روابط الصفحات الأساسية ما زالت متاحة.</span>';
     });
 })();
 </script>
