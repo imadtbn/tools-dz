@@ -28,8 +28,27 @@ for (const procedure of procedures) {
 }
 
 const sitemap = await readFile('sitemap.xml', 'utf8');
+const sitemapPaths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => {
+  const url = new URL(match[1]);
+  return url.pathname.replace(/^\/tools-dz\//, '');
+});
+if (new Set(sitemapPaths).size !== sitemapPaths.length) errors.push('sitemap.xml: duplicate URLs');
 for (const tool of tools.filter(tool => tool.status === 'active')) {
-  if (!sitemap.includes(tool.url)) errors.push(tool.id + ': missing from sitemap');
+  const expected = tool.url.replace(/^\//, '');
+  if (!sitemapPaths.includes(expected)) errors.push(tool.id + ': missing from sitemap');
+}
+for (const page of ['index.html', 'pages/tools.html', 'pages/categories.html', 'pages/procedures.html', 'pages/about.html', 'pages/contact.html', 'pages/privacy.html', 'pages/terms.html', 'pages/disclaimer.html', 'pages/sitemap.html']) {
+  const expected = page === 'index.html' ? '' : page;
+  if (!sitemapPaths.includes(expected)) errors.push(page + ': missing from sitemap');
+}
+
+const sitemapPage = await readFile('pages/sitemap.html', 'utf8');
+if (!sitemapPage.includes('GENERATED-SITEMAP-LINKS:START') || !sitemapPage.includes('GENERATED-SITEMAP-LINKS:END')) {
+  errors.push('pages/sitemap.html: missing generated static-link markers');
+}
+for (const tool of tools.filter(tool => tool.status === 'active')) {
+  const href = '../' + tool.url.replace(/^\//, '');
+  if (!sitemapPage.includes('href="' + href + '"')) errors.push(tool.id + ': missing static HTML discovery link');
 }
 
 for await (const filename of glob('**/*.html', { exclude: ['node_modules/**'] })) {
@@ -56,4 +75,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log('Validated ' + tools.length + ' tools, ' + categories.length + ' categories, ' + procedures.length + ' procedures and all HTML references.');
+console.log('Validated ' + tools.length + ' tools, ' + categories.length + ' categories, ' + procedures.length + ' procedures, sitemap coverage and all HTML references.');
