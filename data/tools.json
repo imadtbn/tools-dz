@@ -2,54 +2,67 @@
   {
     "id": "calorie-calculator",
     "name": "حاسبة السعرات",
-    "description": "احسب احتياجك اليومي من السعرات الحرارية بدقة.",
+    "description": "احسب احتياجك اليومي من السعرات الحرارية ومعدل الأيض، ووزّع البروتين والكربوهيدرات والدهون وفق العمر والوزن والطول والنشاط.",
     "category": "daily-life",
     "url": "/tools/calorie-calculator.html",
     "icon": "<i class=\"fa-solid fa-utensils\"></i>",
     "keywords": [
-      "السعرات",
-      "calories",
-      "الوزن",
-      "رجيم",
-      "bmr"
+      "حاسبة السعرات الحرارية",
+      "حاسبة السعرات اليومية",
+      "احتياج السعرات اليومي",
+      "حساب السعرات",
+      "حاسبة الماكروز",
+      "البروتين",
+      "الكربوهيدرات",
+      "الدهون",
+      "BMR",
+      "TDEE",
+      "macro calculator"
     ],
     "featured": true,
     "new": false,
     "slug": "calorie-calculator",
     "version": "1.0.0",
-    "updatedAt": "2026-09-16",
+    "updatedAt": "2026-12-05",
     "status": "active",
     "offlineReady": true,
     "requiresNetwork": false,
     "relatedTools": [
       "age-calculator",
-      "electricity-calculator"
+      "meal-planner",
+      "ideal-weight-calculator"
     ],
     "dataSources": []
   },
   {
     "id": "age-calculator",
     "name": "حساب العمر",
-    "description": "احسب عمرك بالسنوات، الأشهر، والأيام وتاريخ ميلادك القادم.",
+    "description": "احسب العمر من تاريخ الميلاد بالسنوات والأشهر والأيام، واعرف إجمالي الأيام المنقضية والمدة المتبقية لعيد ميلادك القادم.",
     "category": "daily-life",
     "url": "/tools/age-calculator.html",
     "icon": "<i class=\"fa-solid fa-cake-candles\"></i>",
     "keywords": [
-      "العمر",
-      "تاريخ الميلاد",
+      "حساب العمر",
+      "حاسبة العمر",
+      "احسب عمري",
+      "حساب العمر من تاريخ الميلاد",
+      "العمر بالسنوات والأشهر والأيام",
+      "حساب العمر بالأيام",
+      "كم عمري",
       "age calculator"
     ],
     "featured": false,
     "new": false,
     "slug": "age-calculator",
     "version": "1.0.0",
-    "updatedAt": "2026-09-16",
+    "updatedAt": "2026-12-05",
     "status": "active",
     "offlineReady": true,
     "requiresNetwork": false,
     "relatedTools": [
+      "hijri-calendar",
       "calorie-calculator",
-      "electricity-calculator"
+      "unit-converter"
     ],
     "dataSources": []
   },
@@ -230,30 +243,33 @@
   {
     "id": "currency-converter",
     "name": "تحويل العملات",
-    "description": "حول بين الدينار الجزائري والعملات العالمية.",
+    "description": "حوّل بين الدينار الجزائري واليورو والدولار الأمريكي، وتابع سعر التحويل العكسي وتغير أسعار الصرف المرجعية.",
     "category": "finance",
     "url": "/tools/currency-converter.html",
     "icon": "<i class=\"fa-solid fa-coins\"></i>",
     "keywords": [
-      "عملات",
-      "دينار",
-      "أورو",
-      "دولار",
-      "devise",
-      "dzd",
-      "eur"
+      "محول العملات",
+      "تحويل العملات",
+      "تحويل اليورو إلى الدينار الجزائري",
+      "تحويل الدولار إلى الدينار الجزائري",
+      "EUR إلى DZD",
+      "USD إلى DZD",
+      "سعر صرف الدينار",
+      "صرف العملات",
+      "أسعار الصرف"
     ],
     "featured": true,
     "new": false,
     "slug": "currency-converter",
     "version": "1.0.0",
-    "updatedAt": "2026-09-16",
+    "updatedAt": "2026-12-05",
     "status": "active",
     "offlineReady": false,
     "requiresNetwork": true,
     "relatedTools": [
-      "loan-calculator",
-      "salary-calculator"
+      "invoice-generator",
+      "budget-manager",
+      "loan-calculator"
     ],
     "dataSources": [
       {
@@ -352,26 +368,34 @@
   {
     "id": "invoice-generator",
     "name": "مولد الفواتير",
-    "description": "أنشئ فواتير احترافية قابلة للطباعة والحفظ كـ PDF.",
+    "description": "أنشئ فاتورة بالدينار الجزائري، وأضف المنتجات والكميات والأسعار واحسب المجموع وTVA ثم اطبعها أو احفظها PDF.",
     "category": "business",
     "url": "/tools/invoice-generator.html",
     "icon": "<i class=\"fa-solid fa-file-invoice-dollar\"></i>",
     "keywords": [
-      "فاتورة",
+      "إنشاء فاتورة",
+      "مولد الفواتير",
+      "نموذج فاتورة الجزائر",
+      "فاتورة PDF",
+      "فاتورة بالدينار الجزائري",
+      "حساب TVA",
+      "فاتورة HT TTC",
       "facture",
-      "وصل",
-      "مبيعات",
-      "pdf"
+      "générateur facture"
     ],
     "featured": true,
     "new": true,
     "slug": "invoice-generator",
     "version": "1.0.0",
-    "updatedAt": "2026-09-16",
+    "updatedAt": "2026-12-05",
     "status": "active",
     "offlineReady": true,
     "requiresNetwork": false,
-    "relatedTools": [],
+    "relatedTools": [
+      "number-to-words",
+      "currency-converter",
+      "budget-manager"
+    ],
     "dataSources": []
   },
   {
