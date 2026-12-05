@@ -18,7 +18,7 @@ const staticPages = [
 
 const entries = [
   ...staticPages.map(([path, priority]) => [path, priority]),
-  ...activeTools.map(tool => [tool.url.replace(/^\\//, ''), tool.featured ? '0.9' : '0.8'])
+  ...activeTools.map(tool => [tool.url.replace(/^\//, ''), tool.featured ? '0.9' : '0.8'])
 ];
 const paths = entries.map(([path]) => path);
 const duplicates = paths.filter((path, index) => paths.indexOf(path) !== index);
@@ -33,40 +33,40 @@ for (const pagePath of paths) {
 }
 
 const urls = entries.map(([pagePath, priority]) =>
-  '  <url>\\n    <loc>' + base + pagePath + '</loc>\\n    <priority>' + priority + '</priority>\\n  </url>'
-).join('\\n');
-const xml = '<?xml version="1.0" encoding="UTF-8"?>\\n' +
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' +
-  urls + '\\n</urlset>\\n';
+  '  <url>\n    <loc>' + base + pagePath + '</loc>\n    <priority>' + priority + '</priority>\n  </url>'
+).join('\n');
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls + '\n</urlset>\n';
 await writeFile('sitemap.xml', xml);
 
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[char]));
 const staticItems = staticPages.map(([path, , name]) => ({ path, name }));
-const toolItems = activeTools.map(tool => ({ path: tool.url.replace(/^\\//, ''), name: tool.name, category: tool.category }));
+const toolItems = activeTools.map(tool => ({ path: tool.url.replace(/^\//, ''), name: tool.name, category: tool.category }));
 const renderGroup = (id, title, icon, items) => {
   if (!items.length) return '';
   const links = items.map(item => {
     const href = item.path ? '../' + item.path : '../index.html';
     return '        <li><a href="' + escapeHtml(href) + '"><i class="fa-solid fa-toolbox" aria-hidden="true"></i><span>' + escapeHtml(item.name) + '</span></a></li>';
-  }).join('\\n');
+  }).join('\n');
   return '    <section class="sitemap-group" aria-labelledby="generated-' + id + '">' +
     '<h2 id="generated-' + id + '"><i class="fa-solid ' + icon + '" aria-hidden="true"></i>' + title +
-    '<span class="sitemap-stat">' + items.length + '</span></h2><ul class="sitemap-list">\\n' + links +
-    '\\n    </ul></section>';
+    '<span class="sitemap-stat">' + items.length + '</span></h2><ul class="sitemap-list">\n' + links +
+    '\n    </ul></section>';
 };
 const generated = [
   renderGroup('pages', 'الصفحات الرئيسية والتعريفية', 'fa-compass', staticItems),
   renderGroup('tools', 'الأدوات والحاسبات الرقمية', 'fa-screwdriver-wrench', toolItems.filter(item => item.category !== 'health')),
   renderGroup('health', 'الأدوات الصحية', 'fa-heart-pulse', toolItems.filter(item => item.category === 'health'))
-].filter(Boolean).join('\\n');
+].filter(Boolean).join('\n');
 const sitemapPage = await readFile('pages/sitemap.html', 'utf8');
 const start = '<!-- GENERATED-SITEMAP-LINKS:START -->';
 const end = '<!-- GENERATED-SITEMAP-LINKS:END -->';
 if (!sitemapPage.includes(start) || !sitemapPage.includes(end)) {
   throw new Error('Missing generated sitemap markers in pages/sitemap.html');
 }
-const updatedPage = sitemapPage.replace(new RegExp(start + '[\\s\\S]*?' + end), start + '\\n' + generated + '\\n    ' + end);
+const updatedPage = sitemapPage.replace(new RegExp(start + '[\s\S]*?' + end), start + '\n' + generated + '\n    ' + end);
 await writeFile('pages/sitemap.html', updatedPage);
 console.log('Generated sitemap.xml and static HTML discovery links for ' + entries.length + ' verified URLs.');
