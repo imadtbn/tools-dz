@@ -18,6 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm install --ignore-scripts
+      - name: Generate XML and HTML sitemaps
+        run: npm run sitemap
       - run: npm test
-      - name: Ensure sitemap is current
-        run: npm run sitemap && git diff --exit-code sitemap.xml
+      - name: Ensure generated sitemaps are committed
+        run: git diff --exit-code -- sitemap.xml pages/sitemap.html
