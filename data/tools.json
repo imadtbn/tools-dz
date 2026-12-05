@@ -273,9 +273,9 @@
     ],
     "dataSources": [
       {
-        "name": "ExchangeRate-API",
-        "url": "https://open.er-api.com/",
-        "lastVerified": "2026-09-16"
+        "name": "Frankfurter API",
+        "url": "https://frankfurter.dev/",
+        "lastVerified": "2026-12-05"
       }
     ]
   },
