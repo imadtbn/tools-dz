@@ -67,6 +67,9 @@ const end = '<!-- GENERATED-SITEMAP-LINKS:END -->';
 if (!sitemapPage.includes(start) || !sitemapPage.includes(end)) {
   throw new Error('Missing generated sitemap markers in pages/sitemap.html');
 }
-const updatedPage = sitemapPage.replace(new RegExp(start + '[\s\S]*?' + end), start + '\n' + generated + '\n    ' + end);
+const startIndex = sitemapPage.indexOf(start);
+const endIndex = sitemapPage.indexOf(end, startIndex + start.length);
+if (endIndex < 0) throw new Error('Invalid generated sitemap marker order');
+const updatedPage = sitemapPage.slice(0, startIndex + start.length) + '\n' + generated + '\n    ' + sitemapPage.slice(endIndex);
 await writeFile('pages/sitemap.html', updatedPage);
 console.log('Generated sitemap.xml and static HTML discovery links for ' + entries.length + ' verified URLs.');
