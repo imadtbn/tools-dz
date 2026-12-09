@@ -226,10 +226,24 @@
   $('qkp-collapse-all').addEventListener('click', () => {
     $('qkp-schedule').querySelectorAll('.qkp-day').forEach(day => { day.open = false; });
   });
-  $('qkp-print').addEventListener('click', () => {
+  // Expand the complete schedule for printing, including days beyond the
+  // 30-day progressive screen view. Restore the previous view after printing.
+  let visibleDaysBeforePrint = null;
+  window.addEventListener('beforeprint', () => {
+    if (!state.plan) return;
+    visibleDaysBeforePrint = state.visibleDays;
+    state.visibleDays = state.plan.days;
+    renderSchedule();
     $('qkp-schedule').querySelectorAll('.qkp-day').forEach(day => { day.open = true; });
-    window.print();
   });
+  window.addEventListener('afterprint', () => {
+    if (visibleDaysBeforePrint === null) return;
+    state.visibleDays = visibleDaysBeforePrint;
+    visibleDaysBeforePrint = null;
+    renderSchedule();
+  });
+
+  $('qkp-print').addEventListener('click', () => window.print());
 
   $('qkp-help').addEventListener('click', () => {
     const panel = $('qkp-help-panel');
