@@ -58,7 +58,8 @@ const renderGroup = (id, title, icon, items) => {
 };
 const generated = [
   renderGroup('pages', 'الصفحات الرئيسية والتعريفية', 'fa-compass', staticItems),
-  renderGroup('tools', 'الأدوات والحاسبات الرقمية', 'fa-screwdriver-wrench', toolItems.filter(item => item.category !== 'health')),
+  renderGroup('islamic', 'أدوات العبادات والقرآن', 'fa-book-quran', toolItems.filter(item => item.category === 'islamic')),
+  renderGroup('tools', 'الأدوات والحاسبات الرقمية', 'fa-screwdriver-wrench', toolItems.filter(item => !['health', 'islamic'].includes(item.category))),
   renderGroup('health', 'الأدوات الصحية', 'fa-heart-pulse', toolItems.filter(item => item.category === 'health'))
 ].filter(Boolean).join('\n');
 const sitemapPage = await readFile('pages/sitemap.html', 'utf8');
