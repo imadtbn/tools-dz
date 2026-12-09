@@ -19,6 +19,7 @@
       'نتيجة حاسبة كمية الدهان - Tools DZ',
       'مساحة الجدران: '+fmt(last.wallArea)+' م²',
       'مساحة الفتحات: '+fmt(last.openingsArea)+' م²',
+      'مساحة السقف: '+fmt(last.ceilingArea)+' م²',
       'صافي المساحة: '+fmt(last.netArea)+' م²',
       'كمية الدهان مع الاحتياط: '+fmt(last.litres)+' لتر',
       'العبوات المطلوبة: '+last.cans+' × '+fmt(last.canSize)+' لتر',
@@ -36,19 +37,22 @@
     $('paint-coverage').setAttribute('aria-readonly',String(type!=='custom'));
   };
   $('paint-type').addEventListener('change',updateType);
-  $('paint-layout').addEventListener('change',()=>{
+  const syncLayout=()=>{
     const manual=$('paint-layout').value==='manual';
     show('paint-room-fields',!manual);
     show('paint-manual-fields',manual);
     $('paint-length').required=!manual;
     $('paint-width').required=!manual;
     $('paint-wall-length').required=manual;
-  });
+    show('paint-manual-ceiling-wrap',manual&&$('paint-ceiling').checked);
+  };
+  $('paint-layout').addEventListener('change',syncLayout);
+  $('paint-ceiling').addEventListener('change',()=>show('paint-manual-ceiling-wrap',$('paint-layout').value==='manual'&&$('paint-ceiling').checked));
   $('paint-primer').addEventListener('change',()=>show('paint-primer-fields',$('paint-primer').checked));
   $('paint-can-size').addEventListener('change',()=>show('paint-custom-can-wrap',$('paint-can-size').value==='custom'));
   form.addEventListener('reset',()=>setTimeout(()=>{
     $('paint-layout').value='room';
-    show('paint-room-fields',true);show('paint-manual-fields',false);
+    show('paint-room-fields',true);show('paint-manual-fields',false);show('paint-manual-ceiling-wrap',false);
     show('paint-primer-fields',false);show('paint-custom-can-wrap',false);
     $('paint-length').required=true;$('paint-width').required=true;$('paint-wall-length').required=false;
     updateType();show('paint-results',false);show('paint-error',false);
@@ -73,10 +77,9 @@
       const windows=numeric('paint-windows','عدد النوافذ',0,100,true);
       const windowArea=numeric('paint-window-area','مساحة النافذة الواحدة',0,20);
       const openingsArea=doors*doorArea+windows*windowArea;
-      const ceilingArea=$('paint-ceiling').checked&&!manual?numeric('paint-length','طول الغرفة',.1,500)*numeric('paint-width','عرض الغرفة',.1,500):0;
-      const grossArea=wallArea+ceilingArea;
-      if(openingsArea>grossArea)throw new Error('مساحة الأبواب والنوافذ أكبر من المساحة الإجمالية. راجع الأعداد والمساحات.');
-      const netArea=Math.max(0,grossArea-openingsArea);
+      const ceilingArea=$('paint-ceiling').checked?(manual?numeric('paint-manual-ceiling-area','مساحة السقف',0,100000):numeric('paint-length','طول الغرفة',.1,500)*numeric('paint-width','عرض الغرفة',.1,500)):0;
+      if(openingsArea>wallArea)throw new Error('مساحة الأبواب والنوافذ أكبر من مساحة الجدران. راجع الأعداد والمساحات.');
+      const netArea=Math.max(0,wallArea-openingsArea+ceilingArea);
       if(netArea<=0)throw new Error('صافي مساحة الطلاء يساوي صفرًا؛ تحقق من القياسات.');
       const coats=numeric('paint-coats','عدد طبقات الدهان',1,4,true);
       const coverage=numeric('paint-coverage','معدل التغطية',.1,100);
@@ -94,11 +97,12 @@
         const primerCoats=numeric('paint-primer-coats','عدد طبقات الأساس',1,2,true);
         primerLitres=netArea*primerCoats/primerCoverage*(1+waste/100);
       }
-      last={wallArea,openingsArea,netArea,baseLitres,litres,cans,canSize,purchaseLitres,cost,primerLitres};
+      last={wallArea,openingsArea,ceilingArea,netArea,baseLitres,litres,cans,canSize,purchaseLitres,cost,primerLitres};
       $('paint-litres').textContent=fmt(litres);
       $('paint-purchase-litres').textContent=fmt(purchaseLitres);
       $('paint-wall-area').textContent=fmt(wallArea);
       $('paint-openings-area').textContent=fmt(openingsArea);
+      $('paint-ceiling-area-result').textContent=fmt(ceilingArea);
       $('paint-net-area').textContent=fmt(netArea);
       $('paint-can-count').textContent=String(cans);
       $('paint-base-litres').textContent=fmt(baseLitres);
