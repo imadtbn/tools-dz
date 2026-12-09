@@ -1267,5 +1267,50 @@
       "qibla-compass"
     ],
     "dataSources": []
+  },
+  {
+    "id": "air-conditioner-size",
+    "name": "حاسبة حجم المكيف",
+    "description": "احسب مساحة الغرفة وقدّر قدرة التبريد المناسبة بوحدة BTU والطن والكيلوواط حسب الشمس والعزل وعدد الأشخاص ووجود المطبخ.",
+    "category": "daily-life",
+    "url": "/tools/air-conditioner-size.html",
+    "icon": "<i class=\"fa-solid fa-snowflake\"></i>",
+    "keywords": [
+      "حاسبة حجم المكيف",
+      "حساب قدرة المكيف",
+      "حساب BTU للمكيف",
+      "كم وحدة مكيف أحتاج",
+      "مكيف حسب مساحة الغرفة",
+      "حساب طن التبريد",
+      "حساب سعة المكيف",
+      "AC size calculator",
+      "air conditioner BTU calculator",
+      "climatisation BTU",
+      "calcul puissance climatiseur"
+    ],
+    "featured": true,
+    "new": true,
+    "slug": "air-conditioner-size",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09",
+    "status": "active",
+    "offlineReady": true,
+    "requiresNetwork": false,
+    "relatedTools": [
+      "electricity-calculator",
+      "unit-converter"
+    ],
+    "dataSources": [
+      {
+        "name": "أداتنا – حاسبة حجم المكيف (مرجع الوظائف)",
+        "url": "https://adatna.com/ar/tools/ac-size-calculator/",
+        "lastVerified": "2026-12-09"
+      },
+      {
+        "name": "Energy Star – Room Air Conditioner Sizing",
+        "url": "https://www.energystar.gov/products/room_air_conditioners",
+        "lastVerified": "2026-12-09"
+      }
+    ]
   }
 ]
