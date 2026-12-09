@@ -19,7 +19,7 @@ const manualCeiling=calculatePaint({
   ceilingArea:20,coats:2,coverage:10,waste:0,canSize:10,pricePerCan:3500,
   primer:{coverage:9,coats:1}
 });
-assert.equal(manualCeiling.netArea,53.6);
+assert.ok(Math.abs(manualCeiling.netArea-53.6)<1e-9);
 assert.equal(manualCeiling.cost,7000);
 assert.ok(Math.abs(manualCeiling.primerLitres-(53.6/9))<1e-9);
 
