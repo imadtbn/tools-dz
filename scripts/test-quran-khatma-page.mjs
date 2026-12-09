@@ -19,7 +19,7 @@ assert.match(html, /<meta name="viewport" content="width=device-width,initial-sc
 assert.match(html, /<meta name="robots" content="index,follow/);
 assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i);
 assert.match(html, /<link rel="canonical" href="https:\/\/imadtbn\.github\.io\/tools-dz\/tools\/quran-khatma-planner\.html">/);
-assert.equal((html.match(/<h1(?:\\s|>)/g) || []).length, 1);
+assert.equal(html.split('<h1').length - 1, 1);
 assert.match(html, /quran-khatma-engine\.js/);
 assert.match(html, /quran-khatma-planner\.js/);
 assert.match(html, /quran-khatma-planner\.css/);
