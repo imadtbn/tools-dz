@@ -1,4 +1,4 @@
-const VERSION = 'v46';
+const VERSION = 'v47';
 const STATIC_CACHE = `tools-dz-static-${VERSION}`;
 const RUNTIME_CACHE = `tools-dz-runtime-${VERSION}`;
 const OFFLINE_URL = './offline.html';
@@ -6,6 +6,7 @@ const OFFLINE_URL = './offline.html';
 const PRECACHE = [
     './tools/medication-tracker.html', './assets/css/medication-tracker.css', './assets/js/medication-tracker.js',
     './tools/qibla-compass.html', './assets/css/qibla-compass.css', './assets/js/qibla-compass.js',
+    './tools/quran-khatma-planner.html', './assets/css/quran-khatma-planner.css', './assets/js/quran-khatma-engine.js', './assets/js/quran-khatma-planner.js',
     './', './index.html', OFFLINE_URL, './404.html', './manifest.webmanifest',
     './assets/css/main.css', './assets/css/responsive.css', './assets/css/tools.css', './assets/css/tool-hero.css',
     './assets/css/calorie-calculator.css', './assets/js/calorie-calculator.js',

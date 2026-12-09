@@ -625,7 +625,7 @@
     "id": "hijri-calendar",
     "name": "محول التاريخ الهجري والميلادي",
     "description": "حوّل التاريخ من هجري إلى ميلادي والعكس، وتصفح التقويم الإسلامي الشهري وانسخ التاريخ أو شارك بطاقة إسلامية.",
-    "category": "daily-life",
+    "category": "islamic",
     "url": "/tools/hijri-calendar.html",
     "icon": "<i class=\"fa-solid fa-moon\"></i>",
     "keywords": [
@@ -658,7 +658,8 @@
     "offlineReady": true,
     "requiresNetwork": false,
     "relatedTools": [
-      "age-calculator"
+      "age-calculator",
+      "quran-khatma-planner"
     ],
     "dataSources": []
   },
@@ -1168,7 +1169,7 @@
     "id": "qibla-compass",
     "name": "بوصلة القبلة وتحديد الشمال",
     "description": "حدد اتجاه القبلة من موقعك الحالي أو ابحث عن اسم المدينة، مع بوصلة تفاعلية وحساب زاوية القبلة والمسافة إلى الكعبة.",
-    "category": "daily-life",
+    "category": "islamic",
     "url": "/tools/qibla-compass.html",
     "icon": "<i class=\"fa-solid fa-compass\"></i>",
     "keywords": [
@@ -1191,7 +1192,8 @@
     "requiresNetwork": true,
     "relatedTools": [
       "hijri-calendar",
-      "meal-planner"
+      "meal-planner",
+      "quran-khatma-planner"
     ],
     "dataSources": [
       {
@@ -1228,6 +1230,41 @@
     "relatedTools": [
       "vaccine-tracker",
       "child-bmi-calculator"
+    ],
+    "dataSources": []
+  },
+  {
+    "id": "quran-khatma-planner",
+    "name": "حاسبة ختمة القرآن الكريم",
+    "description": "أنشئ جدولًا لختم القرآن خلال المدة التي تختارها، ووزّع صفحات المصحف على الأيام والصلوات الخمس، وتابع إنجاز وردك واحفظ تقدمك محليًا.",
+    "category": "islamic",
+    "url": "/tools/quran-khatma-planner.html",
+    "icon": "<i class=\"fa-solid fa-book-quran\"></i>",
+    "keywords": [
+      "حاسبة ختمة القرآن الكريم",
+      "جدول ختم القرآن",
+      "ختم القرآن في شهر",
+      "خطة قراءة القرآن",
+      "ورد يومي من القرآن",
+      "تقسيم صفحات القرآن على الصلوات",
+      "تنظيم قراءة القرآن",
+      "Quran Khatma Planner",
+      "Quran reading schedule",
+      "plan to finish Quran",
+      "planificateur lecture Coran",
+      "programme lecture Coran"
+    ],
+    "featured": true,
+    "new": true,
+    "slug": "quran-khatma-planner",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09",
+    "status": "active",
+    "offlineReady": true,
+    "requiresNetwork": false,
+    "relatedTools": [
+      "hijri-calendar",
+      "qibla-compass"
     ],
     "dataSources": []
   }
