@@ -1312,5 +1312,48 @@
         "lastVerified": "2026-12-09"
       }
     ]
+  },
+  {
+    "id": "paint-calculator",
+    "name": "حاسبة كمية الدهان والطلاء",
+    "description": "احسب مساحة الجدران والسقف وكمية الدهان باللتر وعدد العبوات والتكلفة التقديرية بعد خصم الأبواب والنوافذ وتحديد الطبقات والتغطية والاحتياط.",
+    "category": "daily-life",
+    "url": "/tools/paint-calculator.html",
+    "icon": "<i class=\"fa-solid fa-paint-roller\"></i>",
+    "keywords": [
+      "حاسبة الدهان",
+      "حساب كمية الدهان",
+      "حاسبة كمية الطلاء",
+      "كم لتر دهان تحتاج الغرفة",
+      "حساب دهان الجدران",
+      "حساب مساحة الجدران",
+      "حساب دهان السقف",
+      "خصم الأبواب والنوافذ",
+      "عدد عبوات الدهان",
+      "paint calculator",
+      "paint quantity calculator",
+      "calcul quantité peinture",
+      "calcul peinture mur"
+    ],
+    "featured": true,
+    "new": true,
+    "slug": "paint-calculator",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09",
+    "status": "active",
+    "offlineReady": true,
+    "requiresNetwork": false,
+    "relatedTools": [
+      "air-conditioner-size",
+      "electricity-calculator",
+      "unit-converter"
+    ],
+    "dataSources": [
+      {
+        "name": "أداتنا – حاسبة الدهان (مرجع الوظائف)",
+        "url": "https://adatna.com/ar/tools/paint-calculator/",
+        "lastVerified": "2026-12-09"
+      }
+    ]
   }
 ]

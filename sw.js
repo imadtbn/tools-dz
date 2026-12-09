@@ -1,9 +1,10 @@
-const VERSION = 'v48';
+const VERSION = 'v49';
 const STATIC_CACHE = `tools-dz-static-${VERSION}`;
 const RUNTIME_CACHE = `tools-dz-runtime-${VERSION}`;
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE = [
+    './tools/paint-calculator.html', './assets/css/paint-calculator.css', './assets/js/paint-calculator.js',
     './tools/air-conditioner-size.html', './assets/css/air-conditioner-size.css', './assets/js/air-conditioner-size.js',
     './tools/medication-tracker.html', './assets/css/medication-tracker.css', './assets/js/medication-tracker.js',
     './tools/qibla-compass.html', './assets/css/qibla-compass.css', './assets/js/qibla-compass.js',
