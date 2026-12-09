@@ -24,7 +24,7 @@ assert.equal(manualCeiling.cost,7000);
 assert.ok(Math.abs(manualCeiling.primerLitres-(53.6/9))<1e-9);
 
 assert.throws(()=>calculatePaint({
-  wallLength:2,height:2,doors:2,doorArea:2,windows:0,windowArea:0,
+  wallLength:2,height:2,doors:3,doorArea:2,windows:0,windowArea:0,
   coats:2,coverage:10,waste:0,canSize:4
 }),/الفتحات/);
 assert.throws(()=>calculatePaint({
