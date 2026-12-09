@@ -7,6 +7,7 @@
     "validate": "node scripts/validate.mjs",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "seo": "node scripts/enhance-seo.mjs",
-    "test": "npm run validate"
+    "test": "npm run validate && npm run test:quran-khatma",
+    "test:quran-khatma": "node scripts/test-quran-khatma.mjs"
   }
 }
