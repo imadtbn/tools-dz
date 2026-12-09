@@ -71,6 +71,10 @@
         const width=numeric('paint-width','عرض الغرفة',.1,500);
         wallLength=2*(length+width);
       }
+      const doors=numeric('paint-doors','عدد الأبواب',0,100,true);
+      const doorArea=numeric('paint-door-area','مساحة الباب الواحد',0,20);
+      const windows=numeric('paint-windows','عدد النوافذ',0,100,true);
+      const windowArea=numeric('paint-window-area','مساحة النافذة الواحدة',0,20);
       const ceilingArea=$('paint-ceiling').checked?(manual?numeric('paint-manual-ceiling-area','مساحة السقف',0,100000):numeric('paint-length','طول الغرفة',.1,500)*numeric('paint-width','عرض الغرفة',.1,500)):0;
       const coats=numeric('paint-coats','عدد طبقات الدهان',1,4,true);
       const coverage=numeric('paint-coverage','معدل التغطية',.1,100);
