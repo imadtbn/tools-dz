@@ -71,33 +71,19 @@
         const width=numeric('paint-width','عرض الغرفة',.1,500);
         wallLength=2*(length+width);
       }
-      const wallArea=wallLength*height;
-      const doors=numeric('paint-doors','عدد الأبواب',0,100,true);
-      const doorArea=numeric('paint-door-area','مساحة الباب الواحد',0,20);
-      const windows=numeric('paint-windows','عدد النوافذ',0,100,true);
-      const windowArea=numeric('paint-window-area','مساحة النافذة الواحدة',0,20);
-      const openingsArea=doors*doorArea+windows*windowArea;
       const ceilingArea=$('paint-ceiling').checked?(manual?numeric('paint-manual-ceiling-area','مساحة السقف',0,100000):numeric('paint-length','طول الغرفة',.1,500)*numeric('paint-width','عرض الغرفة',.1,500)):0;
-      if(openingsArea>wallArea)throw new Error('مساحة الأبواب والنوافذ أكبر من مساحة الجدران. راجع الأعداد والمساحات.');
-      const netArea=Math.max(0,wallArea-openingsArea+ceilingArea);
-      if(netArea<=0)throw new Error('صافي مساحة الطلاء يساوي صفرًا؛ تحقق من القياسات.');
       const coats=numeric('paint-coats','عدد طبقات الدهان',1,4,true);
       const coverage=numeric('paint-coverage','معدل التغطية',.1,100);
       const waste=numeric('paint-waste','نسبة الاحتياط',0,50);
       const canSize=$('paint-can-size').value==='custom'?numeric('paint-custom-can','سعة العبوة',.1,1000):Number($('paint-can-size').value);
-      const baseLitres=netArea*coats/coverage;
-      const litres=baseLitres*(1+waste/100);
-      const cans=Math.ceil(litres/canSize);
-      const purchaseLitres=cans*canSize;
       const priceRaw=$('paint-can-price').value.trim();
-      const cost=priceRaw===''?null:cans*numeric('paint-can-price','سعر العبوة',0,100000000);
-      let primerLitres=0;
-      if($('paint-primer').checked){
-        const primerCoverage=numeric('paint-primer-coverage','تغطية طبقة الأساس',.1,100);
-        const primerCoats=numeric('paint-primer-coats','عدد طبقات الأساس',1,2,true);
-        primerLitres=netArea*primerCoats/primerCoverage*(1+waste/100);
-      }
-      last={wallArea,openingsArea,ceilingArea,netArea,baseLitres,litres,cans,canSize,purchaseLitres,cost,primerLitres};
+      const primer=$('paint-primer').checked?{coverage:numeric('paint-primer-coverage','تغطية طبقة الأساس',.1,100),coats:numeric('paint-primer-coats','عدد طبقات الأساس',1,2,true)}:null;
+      const result=window.PaintCalculatorEngine.calculatePaint({
+        wallLength,height,doors,doorArea,windows,windowArea,ceilingArea,coats,coverage,waste,canSize,
+        pricePerCan:priceRaw===''?null:numeric('paint-can-price','سعر العبوة',0,100000000),primer
+      });
+      const {wallArea,openingsArea,netArea,baseLitres,litres,cans,purchaseLitres,cost,primerLitres}=result;
+      last={...result}; 
       $('paint-litres').textContent=fmt(litres);
       $('paint-purchase-litres').textContent=fmt(purchaseLitres);
       $('paint-wall-area').textContent=fmt(wallArea);
