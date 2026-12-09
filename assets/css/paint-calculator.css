@@ -41,3 +41,179 @@
 @media(max-width:600px){.paint-calculator-card{margin:1rem auto;padding:1rem;border-radius:14px}.paint-grid,.paint-grid-3{grid-template-columns:minmax(0,1fr);gap:.8rem}.paint-heading{align-items:flex-start}.paint-result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.paint-result-grid>div{padding:.75rem .25rem}.paint-result-grid span,.paint-result-grid small{font-size:.76rem}.paint-result-grid strong{font-size:1.1rem}.paint-form-actions{display:grid;grid-template-columns:1fr 1fr}.paint-submit{grid-column:1/-1}.paint-result-actions{display:grid;grid-template-columns:1fr 1fr}.paint-result-actions .btn:last-child{grid-column:1/-1}}
 @media(max-width:360px){.paint-result-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{#main-header,#main-footer,.ads-container,.tool-hero,#paint-form,.paint-result-actions,.related-tools{display:none!important}.paint-calculator-card{display:none!important}.paint-results{display:block!important;border:0;box-shadow:none}.tool-paint-calculator{padding:0}}
+
+/* Refined form controls: consistent sizing, clear states and RTL-friendly spacing. */
+.tool-paint-calculator {
+  --paint-field-bg: var(--surface-color, #fff);
+  --paint-field-border: var(--border-color, #d8e1dc);
+  --paint-field-focus: var(--primary-color, #2e7d32);
+  --paint-field-accent: var(--accent-color, #ff8f00);
+}
+
+.paint-calculator-card {
+  background: var(--surface-color, #fff);
+}
+
+.paint-field {
+  gap: .5rem;
+}
+
+.paint-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 1.55rem;
+  color: var(--text-color, #263238);
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+.paint-field input:not([type="checkbox"]),
+.paint-field select {
+  display: block;
+  min-height: 50px;
+  width: 100%;
+  padding: .72rem .9rem;
+  border: 1px solid var(--paint-field-border);
+  border-radius: 11px;
+  background-color: var(--paint-field-bg);
+  color: var(--text-color, #263238);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: start;
+  box-shadow: 0 1px 2px rgba(20, 45, 30, .04);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease, transform .18s ease;
+  color-scheme: light;
+}
+
+[data-theme="dark"] .paint-field input:not([type="checkbox"]),
+[data-theme="dark"] .paint-field select {
+  color-scheme: dark;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .16);
+}
+
+.paint-field input:not([type="checkbox"]):hover,
+.paint-field select:hover {
+  border-color: color-mix(in srgb, var(--paint-field-focus) 55%, var(--paint-field-border));
+}
+
+.paint-field input:not([type="checkbox"]):focus,
+.paint-field select:focus {
+  outline: none;
+  border-color: var(--paint-field-focus);
+  background-color: var(--paint-field-bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paint-field-focus) 17%, transparent), 0 2px 7px rgba(20, 45, 30, .06);
+}
+
+.paint-field input::placeholder {
+  color: var(--text-muted, #718078);
+  opacity: .78;
+}
+
+.paint-field input:disabled,
+.paint-field select:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+  background-color: var(--bg-color, #f5f7fa);
+}
+
+.paint-field input[aria-invalid="true"],
+.paint-field select[aria-invalid="true"] {
+  border-color: var(--error-color, #d32f2f);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--error-color, #d32f2f) 13%, transparent);
+}
+
+.paint-field select {
+  padding-inline-end: 2.7rem;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left .9rem center;
+  background-size: 1rem;
+}
+
+[data-theme="dark"] .paint-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2381c784' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.paint-field input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.paint-field input[type="number"]::-webkit-inner-spin-button,
+.paint-field input[type="number"]::-webkit-outer-spin-button {
+  margin-inline-start: .25rem;
+  opacity: .65;
+}
+
+.paint-field small {
+  line-height: 1.55;
+}
+
+.paint-check {
+  min-height: 66px;
+  background: color-mix(in srgb, var(--primary-color, #2e7d32) 4%, var(--surface-color, #fff));
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.paint-check:hover {
+  border-color: color-mix(in srgb, var(--primary-color, #2e7d32) 45%, var(--border-color));
+}
+
+.paint-check:focus-within {
+  border-color: var(--primary-color, #2e7d32);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color, #2e7d32) 13%, transparent);
+}
+
+.paint-check input {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  accent-color: var(--primary-color, #2e7d32);
+  cursor: pointer;
+}
+
+.paint-check strong {
+  line-height: 1.5;
+}
+
+.paint-field :focus-visible,
+.paint-check input:focus-visible {
+  outline: 2px solid var(--paint-field-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .paint-field label {
+    font-size: .92rem;
+  }
+
+  .paint-field input:not([type="checkbox"]),
+  .paint-field select {
+    min-height: 52px;
+    padding-block: .78rem;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  .paint-field select {
+    padding-inline-end: 2.6rem;
+  }
+
+  .paint-check {
+    padding: .85rem;
+    gap: .7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paint-field input:not([type="checkbox"]),
+  .paint-field select,
+  .paint-check {
+    transition: none;
+  }
+}
+
