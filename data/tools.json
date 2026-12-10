@@ -1354,5 +1354,46 @@
         "url": "https://adatna.com/ar/tools/paint-calculator/"
       }
     ]
+  },
+  {
+    "id": "tiles-calculator",
+    "name": "حاسبة البلاط والسيراميك",
+    "description": "احسب مساحة الأرضية وعدد البلاطات والكراتين المطلوبة مع نسبة الهدر للقص والكسر وتقدير التكلفة بالدينار الجزائري.",
+    "category": "daily-life",
+    "url": "/tools/tiles-calculator.html",
+    "icon": "<i class=\"fa-solid fa-border-all\"></i>",
+    "keywords": [
+      "حاسبة البلاط",
+      "حساب كمية البلاط",
+      "حساب عدد البلاطات",
+      "حاسبة السيراميك",
+      "حساب كراتين البلاط",
+      "حساب مساحة الأرضية",
+      "مقاسات البلاط",
+      "نسبة هدر البلاط",
+      "tile calculator",
+      "tiles calculator",
+      "calcul carrelage",
+      "calcul quantité carrelage"
+    ],
+    "featured": true,
+    "new": true,
+    "slug": "tiles-calculator",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10",
+    "status": "active",
+    "offlineReady": true,
+    "requiresNetwork": false,
+    "relatedTools": [
+      "paint-calculator",
+      "unit-converter"
+    ],
+    "dataSources": [
+      {
+        "name": "Adatna – Tiles calculator (مرجع الوظائف)",
+        "url": "https://adatna.com/ar/tools/tiles-calculator/",
+        "lastVerified": "2026-12-10"
+      }
+    ]
   }
 ]
