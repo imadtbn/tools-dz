@@ -32,12 +32,17 @@
     $('tiles-size-length').value=button.dataset.length;
   };
   presets.forEach(button=>button.addEventListener('click',()=>setPreset(button)));
-  [$('tiles-size-width'),$('tiles-size-length')].forEach(input=>input.addEventListener('input',()=>{
-    presets.forEach(button=>{const active=button.dataset.width===input.value&&button.dataset.length===($('tiles-size-width').value)&&button.dataset.length=== $('tiles-size-length').value;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});
-    const custom=presets.find(button=>button.dataset.custom==='true');
-    const isPreset=presets.some(button=>button.dataset.width===$('tiles-size-width').value&&button.dataset.length===$('tiles-size-length').value);
-    if(!isPreset&&custom){custom.classList.add('is-active');custom.setAttribute('aria-pressed','true');}
-  }));
+  const syncPresetState=()=>{
+    const width=$('tiles-size-width').value;
+    const length=$('tiles-size-length').value;
+    const matching=presets.find(button=>button.dataset.width===width&&button.dataset.length===length);
+    presets.forEach(button=>{
+      const active=button===matching||(button.dataset.custom==='true'&&!matching);
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+  };
+  [$('tiles-size-width'),$('tiles-size-length')].forEach(input=>input.addEventListener('input',syncPresetState));
   document.querySelectorAll('.tiles-waste-option').forEach(button=>button.addEventListener('click',()=>{
     $('tiles-waste').value=button.dataset.waste;
     document.querySelectorAll('.tiles-waste-option').forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-pressed',String(active));});
