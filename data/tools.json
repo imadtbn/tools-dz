@@ -1346,7 +1346,8 @@
     "relatedTools": [
       "air-conditioner-size",
       "electricity-calculator",
-      "unit-converter"
+      "unit-converter",
+      "tiles-calculator"
     ],
     "dataSources": [
       {
