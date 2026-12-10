@@ -7,9 +7,10 @@
     "validate": "node scripts/validate.mjs",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "seo": "node scripts/enhance-seo.mjs",
-    "test": "npm run validate && npm run test:quran-khatma && npm run test:quran-khatma-page && npm run test:paint-calculator",
+    "test": "npm run validate && npm run test:quran-khatma && npm run test:quran-khatma-page && npm run test:paint-calculator && npm run test:tiles-calculator",
     "test:quran-khatma": "node scripts/test-quran-khatma.mjs",
     "test:quran-khatma-page": "node scripts/test-quran-khatma-page.mjs",
-    "test:paint-calculator": "node scripts/test-paint-calculator.mjs"
+    "test:paint-calculator": "node scripts/test-paint-calculator.mjs",
+    "test:tiles-calculator": "node scripts/test-tiles-calculator.mjs"
   }
 }
