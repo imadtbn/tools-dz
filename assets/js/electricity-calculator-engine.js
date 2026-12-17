@@ -3,7 +3,7 @@
   const BANDS=[{limit:125,rate:1.7787},{limit:250,rate:4.1789},{limit:1000,rate:4.8120},{limit:Infinity,rate:5.4796}];
   const finite=(v,label,min,max)=>{const n=Number(v);if(!Number.isFinite(n)||n<min||n>max)throw new RangeError(label+' خارج النطاق المسموح.');return n;};
   function progressiveBill(kwh){
-    const amount=finite(kwh,'الاستهلاك الفصلي',0,10000000);
+    const amount=finite(kwh,'الاستهلاك الفصلي',0,1000000000);
     let remaining=amount,previous=0,total=0;
     for(const band of BANDS){const slice=Math.max(0,Math.min(remaining,band.limit-previous));total+=slice*band.rate;remaining-=slice;previous=band.limit;if(remaining<=0)break;}
     return total;
