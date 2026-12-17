@@ -131,30 +131,51 @@
   },
   {
     "id": "electricity-calculator",
-    "name": "استهلاك الكهرباء",
-    "description": "احسب التكلفة التقديرية لاستهلاك الكهرباء لأجهزتك.",
+    "name": "حاسبة تكلفة استهلاك الأجهزة الكهربائية",
+    "description": "احسب استهلاك عدة أجهزة كهربائية وتكلفتها اليومية والشهرية وفق شرائح تعريفة الكهرباء المنزلية 54M المنشورة من CREG في الجزائر.",
     "category": "daily-life",
     "url": "/tools/electricity-calculator.html",
     "icon": "<i class=\"fa-solid fa-bolt\"></i>",
     "keywords": [
-      "كهرباء",
-      "فاتورة",
-      "sonelgaz",
-      "واط"
+      "حاسبة استهلاك الأجهزة الكهربائية",
+      "حساب تكلفة الكهرباء",
+      "تكلفة تشغيل الأجهزة",
+      "حساب استهلاك الكهرباء",
+      "سعر الكيلوواط الجزائر",
+      "تعريفة سونلغاز",
+      "فاتورة الكهرباء",
+      "حاسبة الواط",
+      "kWh",
+      "appliance power cost",
+      "appliance electricity cost calculator",
+      "calcul consommation électrique appareil"
     ],
     "featured": false,
     "new": false,
     "slug": "electricity-calculator",
-    "version": "1.0.0",
-    "updatedAt": "2026-09-16",
+    "version": "2.0.0",
+    "updatedAt": "2026-12-17",
     "status": "active",
     "offlineReady": true,
     "requiresNetwork": false,
     "relatedTools": [
-      "calorie-calculator",
-      "age-calculator"
+      "air-conditioner-size",
+      "tiles-calculator",
+      "budget-manager",
+      "unit-converter"
     ],
-    "dataSources": []
+    "dataSources": [
+      {
+        "name": "لجنة ضبط الكهرباء والغاز CREG – تعريفة الكهرباء المنزلية 54M",
+        "url": "https://creg.gov.dz/المستهلكون/كيف-تقرأ-فاتورتك/",
+        "lastVerified": "2026-12-17"
+      },
+      {
+        "name": "Adatna – Appliance electricity cost (مرجع الوظائف)",
+        "url": "https://adatna.com/ar/tools/appliance-power-cost/",
+        "lastVerified": "2026-12-17"
+      }
+    ]
   },
   {
     "id": "car-cost-calculator",
@@ -1298,7 +1319,7 @@
     "requiresNetwork": false,
     "relatedTools": [
       "electricity-calculator",
-      "unit-converter"
+      "tiles-calculator"
     ],
     "dataSources": [
       {
@@ -1386,6 +1407,7 @@
     "offlineReady": true,
     "requiresNetwork": false,
     "relatedTools": [
+      "electricity-calculator",
       "paint-calculator",
       "unit-converter"
     ],
