@@ -1,9 +1,10 @@
-const VERSION = 'v51';;
+const VERSION = 'v52';
 const STATIC_CACHE = `tools-dz-static-${VERSION}`;
 const RUNTIME_CACHE = `tools-dz-runtime-${VERSION}`;
 const OFFLINE_URL = './offline.html';
 
 const PRECACHE = [
+    './tools/social-video-link-helper.html', './assets/css/social-video-link-helper.css', './assets/js/social-video-link-helper-core.js', './assets/js/social-video-link-helper.js',
     './tools/electricity-calculator.html', './assets/css/electricity-calculator.css', './assets/js/electricity-calculator-engine.js', './assets/js/electricity-calculator.js',
     './tools/paint-calculator.html', './assets/css/paint-calculator.css', './assets/js/paint-calculator-engine.js', './assets/js/paint-calculator.js',
     './tools/tiles-calculator.html', './assets/css/tiles-calculator.css', './assets/js/tiles-calculator-engine.js', './assets/js/tiles-calculator.js',

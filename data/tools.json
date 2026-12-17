@@ -1418,5 +1418,40 @@
         "lastVerified": "2026-12-10"
       }
     ]
+  },
+  {
+    "id": "social-video-link-helper",
+    "name": "مساعد روابط ومعاينة فيديوهات التواصل الاجتماعي",
+    "description": "تعرّف على روابط منشورات Facebook وInstagram وX وTikTok، وافتح معاينتها الرسمية عندما تدعم المنصة ذلك، أو انتقل إلى المنشور الأصلي.",
+    "category": "work",
+    "url": "/tools/social-video-link-helper.html",
+    "icon": "<i class=\"fa-solid fa-photo-film\"></i>",
+    "keywords": [
+      "معاينة فيديوهات التواصل الاجتماعي",
+      "روابط فيديو فيسبوك",
+      "معاينة Instagram",
+      "روابط X Twitter",
+      "روابط TikTok",
+      "مساعد روابط الفيديو",
+      "social media video links",
+      "video post preview",
+      "Facebook video link",
+      "Instagram reel",
+      "TikTok video",
+      "X post"
+    ],
+    "featured": false,
+    "new": true,
+    "slug": "social-video-link-helper",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-17",
+    "status": "active",
+    "offlineReady": false,
+    "requiresNetwork": true,
+    "relatedTools": [
+      "pdf-tools",
+      "image-compressor"
+    ],
+    "dataSources": []
   }
 ]
