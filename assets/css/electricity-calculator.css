@@ -1,0 +1,58 @@
+.tool-electricity-calculator{max-width:100%;min-width:0;padding-bottom:2rem}
+.electricity-card,.electricity-results{width:min(100%,980px);margin:1.4rem auto;padding:clamp(1rem,3vw,1.7rem);border:1px solid var(--border-color);border-radius:18px;background:var(--surface-color);box-shadow:0 7px 24px rgba(0,0,0,.045);box-sizing:border-box;min-width:0}
+.electricity-section-heading{display:flex;align-items:center;gap:.85rem;margin-bottom:1.2rem}
+.electricity-section-heading>span{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:rgba(24,122,80,.11);color:var(--primary-color);font-size:1.2rem}
+.electricity-section-heading h2{margin:0 0 .25rem;font-size:1.25rem}.electricity-section-heading p{margin:0;color:var(--text-muted);font-size:.92rem;line-height:1.65}
+.appliance-list{display:grid;gap:.85rem}
+.appliance-row{min-width:0;padding:1rem;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-color)}
+.appliance-row-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.85rem}
+.appliance-remove{width:36px;height:36px;border:1px solid var(--border-color);border-radius:9px;background:var(--surface-color);color:#b42318;cursor:pointer}
+.appliance-remove:disabled{opacity:.35;cursor:not-allowed}
+.appliance-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.electricity-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.electricity-field label{font-size:.88rem;font-weight:650;line-height:1.5}
+.electricity-field input{width:100%;min-width:0;max-width:100%;min-height:46px;padding:.65rem .75rem;border:1px solid var(--border-color);border-radius:10px;background:var(--surface-color);color:var(--text-color);font:inherit;box-sizing:border-box;color-scheme:light}
+[data-theme="dark"] .electricity-field input{color-scheme:dark}
+.electricity-field input:focus{outline:0;border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(46,125,50,.12)}
+.appliance-name-field{grid-column:span 2}
+.appliance-row-consumption{margin:.8rem 0 0;color:var(--text-muted);font-size:.88rem}
+.appliance-row-consumption strong{color:var(--primary-color);font-size:1.05rem}
+.electricity-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin-top:1rem}
+.electricity-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px}
+.tariff-table-wrap{width:100%;overflow-x:auto}
+.tariff-table{width:100%;border-collapse:collapse;min-width:280px}
+.tariff-table th,.tariff-table td{padding:.75rem .85rem;border-bottom:1px solid var(--border-color);text-align:right}
+.tariff-table th{background:var(--bg-color);font-weight:700}
+.tariff-table td:last-child,.tariff-table th:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.electricity-fields-single{margin-top:1.1rem}
+.electricity-fields-single .electricity-field{max-width:560px}
+.electricity-field small{color:var(--text-muted);font-size:.82rem;line-height:1.65}
+.tariff-note{display:flex;align-items:flex-start;gap:.65rem;margin-top:1rem;padding:.85rem 1rem;border-radius:11px;background:var(--bg-color);color:var(--text-muted);font-size:.88rem;line-height:1.75}
+.tariff-note i{margin-top:.25rem;color:var(--primary-color)}
+.tariff-note p{margin:0}
+.electricity-calculate-actions{margin:1.4rem auto}
+.electricity-calculate-actions .btn{min-width:min(100%,250px)}
+.electricity-error{width:min(100%,900px);margin:1rem auto;color:#b42318;font-weight:650}
+.electricity-result-head{text-align:center;padding:.5rem .2rem 1.2rem}
+.electricity-result-head>span{color:var(--text-muted);font-weight:650}
+.electricity-result-head h2{margin:.45rem 0;color:var(--primary-color);font-size:clamp(2.2rem,7vw,3.5rem);overflow-wrap:anywhere}
+.electricity-result-head h2 small{font-size:.38em;color:var(--text-color)}
+.electricity-result-head p{margin:0;color:var(--text-muted)}
+.electricity-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.electricity-result-grid>div{display:flex;flex-direction:column;align-items:center;gap:.25rem;min-width:0;padding:.9rem .35rem;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);text-align:center}
+.electricity-result-grid span,.electricity-result-grid small{color:var(--text-muted);font-size:.82rem}
+.electricity-result-grid strong{font-size:1.2rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.appliance-breakdown{margin-top:1.2rem}
+.appliance-breakdown h3{font-size:1.05rem}
+.appliance-breakdown-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--border-color)}
+.appliance-breakdown-row span:first-child{min-width:0;overflow-wrap:anywhere}
+.appliance-breakdown-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.electricity-result-note,.electricity-feedback{color:var(--text-muted);font-size:.9rem;line-height:1.8}
+.electricity-formula{padding:1rem;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);line-height:2;overflow-wrap:anywhere}
+.electricity-faq details{padding:.85rem 0;border-bottom:1px solid var(--border-color)}
+.electricity-faq summary{font-weight:700;cursor:pointer}
+.electricity-faq p{margin:.6rem 0 0;color:var(--text-muted)}
+.electricity-source-note{padding:.85rem 1rem;border-radius:10px;background:var(--bg-color);font-size:.9rem;line-height:1.8}
+@media(max-width:760px){.appliance-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.appliance-name-field{grid-column:1/-1}}
+@media(max-width:520px){.electricity-card,.electricity-results{margin:1rem auto;padding:1rem;border-radius:14px}.appliance-fields{grid-template-columns:minmax(0,1fr)}.appliance-name-field{grid-column:auto}.electricity-result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.electricity-result-grid>div{padding:.75rem .25rem}.electricity-result-grid span,.electricity-result-grid small{font-size:.76rem}.electricity-result-grid strong{font-size:1.05rem}.appliance-breakdown-row{grid-template-columns:minmax(0,1fr) auto;gap:.4rem}.appliance-breakdown-row small{grid-column:1/-1;color:var(--text-muted)}.electricity-calculate-actions{display:grid;grid-template-columns:1fr 1fr}.electricity-calculate-actions .btn{min-width:0}.electricity-calculate-actions .btn:first-child{grid-column:1/-1}}
+@media print{#main-header,#main-footer,.ads-container,.tool-hero,.electricity-card,.electricity-calculate-actions,.related-tools{display:none!important}.electricity-results{display:block!important;border:0;box-shadow:none}.tool-electricity-calculator{padding:0}}
