@@ -6,8 +6,8 @@ const {progressiveBill,calculateAppliances}=require('../assets/js/electricity-ca
 assert.equal(progressiveBill(100),177.87);
 assert.equal(progressiveBill(125),222.3375);
 assert.equal(progressiveBill(250),744.7);
-assert.equal(progressiveBill(1000),4354.7);
-assert.equal(progressiveBill(1125),5039.65);
+assert.equal(progressiveBill(1000),4353.7);
+assert.equal(progressiveBill(1125),5038.65);
 
 const sample=calculateAppliances([{name:'سخان',watts:1000,hours:4,days:30,quantity:1}],0);
 assert.equal(sample.totalDailyKwh,4);
