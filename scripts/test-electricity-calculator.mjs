@@ -2,12 +2,13 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require=createRequire(import.meta.url);
 const {progressiveBill,calculateAppliances}=require('../assets/js/electricity-calculator-engine.js');
+const approx=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-9,actual+' is not close to '+expected);
 
 assert.equal(progressiveBill(100),177.87);
-assert.equal(progressiveBill(125),222.3375);
-assert.equal(progressiveBill(250),744.7);
-assert.equal(progressiveBill(1000),4353.7);
-assert.equal(progressiveBill(1125),5038.65);
+approx(progressiveBill(125),222.3375);
+approx(progressiveBill(250),744.7);
+approx(progressiveBill(1000),4353.7);
+approx(progressiveBill(1125),5038.65);
 
 const sample=calculateAppliances([{name:'سخان',watts:1000,hours:4,days:30,quantity:1}],0);
 assert.equal(sample.totalDailyKwh,4);
