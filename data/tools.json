@@ -1453,5 +1453,49 @@
       "image-compressor"
     ],
     "dataSources": []
+  },
+  {
+    "id": "retirement-calculator",
+    "name": "حاسبة معاش التقاعد",
+    "description": "احسب معاش التقاعد التقديري في الجزائر حسب الأجر المرجعي وسنوات العمل المعتمدة ونسبة 2.5% مع سقف 80% والحد الأدنى القانوني.",
+    "category": "finance",
+    "url": "/tools/retirement-calculator.html",
+    "icon": "<i class=\"fa-solid fa-umbrella\" aria-hidden=\"true\"></i>",
+    "keywords": [
+      "حاسبة معاش التقاعد",
+      "حساب التقاعد في الجزائر",
+      "معاش CNR",
+      "حساب معاش التقاعد 2026",
+      "نسبة 2.5% للتقاعد",
+      "الأجر المرجعي للتقاعد",
+      "سنوات العمل المعتمدة",
+      "calcul retraite Algérie",
+      "pension CNR"
+    ],
+    "featured": true,
+    "new": true,
+    "slug": "retirement-calculator",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-30",
+    "status": "active",
+    "offlineReady": true,
+    "requiresNetwork": false,
+    "relatedTools": [
+      "salary-calculator",
+      "loan-calculator",
+      "budget-manager"
+    ],
+    "dataSources": [
+      {
+        "name": "القانون رقم 83-12 المتعلق بالتقاعد وتعديلاته",
+        "url": "https://www.joradp.dz/",
+        "lastVerified": "2026-12-30"
+      },
+      {
+        "name": "القانون رقم 23-11 المعدل لقانون التقاعد",
+        "url": "https://www.joradp.dz/",
+        "lastVerified": "2026-12-30"
+      }
+    ]
   }
-]
+]\n
