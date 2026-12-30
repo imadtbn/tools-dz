@@ -1453,5 +1453,54 @@
       "image-compressor"
     ],
     "dataSources": []
+  },
+  {
+    "id": "retirement-calculator",
+    "name": "حاسبة معاش التقاعد",
+    "description": "احسب معاش التقاعد التقديري في الجزائر حسب الأجر المرجعي وسنوات العمل المعتمدة ونسبة 2.5% مع سقف 80% والحد الأدنى القانوني.",
+    "category": "finance",
+    "url": "/tools/retirement-calculator.html",
+    "icon": "<i class=\"fa-solid fa-umbrella\" aria-hidden=\"true\"></i>",
+    "keywords": [
+      "حاسبة معاش التقاعد",
+      "حساب التقاعد في الجزائر",
+      "معاش CNR",
+      "حساب معاش التقاعد 2026",
+      "نسبة 2.5% للتقاعد",
+      "الأجر المرجعي للتقاعد",
+      "سنوات العمل المعتمدة",
+      "calcul retraite Algérie",
+      "pension CNR"
+    ],
+    "featured": true,
+    "new": true,
+    "slug": "retirement-calculator",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-30",
+    "status": "active",
+    "offlineReady": true,
+    "requiresNetwork": false,
+    "relatedTools": [
+      "salary-calculator",
+      "loan-calculator",
+      "budget-manager"
+    ],
+    "dataSources": [
+      {
+        "name": "القانون رقم 83-12 المتعلق بالتقاعد – الجريدة الرسمية",
+        "url": "https://www.joradp.dz/FTP/JO-arabe/1983/A1983028.pdf",
+        "lastVerified": "2026-12-30"
+      },
+      {
+        "name": "القانون رقم 23-11 – الجريدة الرسمية العدد 43 لسنة 2023",
+        "url": "https://www.joradp.dz/FTP/JO-arabe/2023/A2023043.pdf",
+        "lastVerified": "2026-12-30"
+      },
+      {
+        "name": "المرسوم الرئاسي رقم 26-01 – تحديد SNMG بـ24,000 دج في 2026",
+        "url": "https://www.joradp.dz/FTP/jo-arabe/2026/A2026001.pdf",
+        "lastVerified": "2026-12-30"
+      }
+    ]
   }
 ]
