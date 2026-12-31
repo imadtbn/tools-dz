@@ -244,6 +244,15 @@
             panel.style.width = Math.min(rect.width, vw - 16) + 'px'; panel.style.maxHeight = Math.min(520, Math.max(120, vh - top - 8)) + 'px';
         }
         function hide() { panel.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); }
+        let suppressFocusRender = false;
+        function hide(restoreFocus = false) {
+            panel.classList.add('hidden');
+            input.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) {
+                suppressFocusRender = true;
+                input.focus();
+            }
+        }
         function render(value) {
             const query = String(value || '').trim();
             if (!query) renderSearchResults(panel, [], '', 0, false, getSuggestions(tools.filter(item => item.featured), procedures, ''));
@@ -262,7 +271,10 @@
         input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
         input.setAttribute('aria-controls', 'search-results'); input.setAttribute('aria-haspopup', 'listbox'); input.setAttribute('aria-expanded', 'false');
         input.addEventListener('input', event => render(event.target.value));
-        input.addEventListener('focus', () => render(input.value));
+        input.addEventListener('focus', () => {
+            if (suppressFocusRender) { suppressFocusRender = false; return; }
+            render(input.value);
+        });
         input.addEventListener('keydown', event => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (panel.classList.contains('hidden')) render(input.value); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
             if (event.key === 'Enter' && !panel.classList.contains('hidden')) { const first = panel.querySelector('.search-option'); if (first) { event.preventDefault(); first.click(); } }
@@ -270,7 +282,7 @@
         });
         panel.addEventListener('keydown', event => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
-            if (event.key === 'Escape') { event.preventDefault(); hide(); input.focus(); }
+            if (event.key === 'Escape') { event.preventDefault(); hide(true); }
         });
         panel.addEventListener('click', event => {
             const suggestion = event.target.closest('.search-suggestion');
