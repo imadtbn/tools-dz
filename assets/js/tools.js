@@ -26,6 +26,15 @@
         return proceduresPromise;
     }
 
+    function getSearchIndex() {
+        searchIndexPromise ||= fetchJson('/data/search-index.json')
+            .catch(error => {
+                searchIndexPromise = null;
+                throw error;
+            });
+        return searchIndexPromise;
+    }
+
     // Platform IDs in procedures.json are not unique, so use each official URL
     // as a stable, namespaced key in the shared favorites list.
     function getProcedureFavoriteId(procedure) {
