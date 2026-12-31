@@ -49,6 +49,7 @@
         return String(value || '')
             .toLocaleLowerCase('ar')
             .normalize('NFKD')
+            .replace(/\p{M}/gu, '')
             .replace(ARABIC_DIACRITICS, '')
             .replace(/[إأآٱ]/g, 'ا')
             .replace(/[ىي]/g, 'ي')
