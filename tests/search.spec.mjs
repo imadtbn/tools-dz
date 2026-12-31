@@ -54,6 +54,17 @@ test('keyboard navigation focuses a result and Escape closes the panel', async (
   await expect(page.locator('#search-results')).toBeHidden();
 });
 
+test('search remains open when interacting inside its decorated input region', async ({ page }) => {
+  const input = page.locator('#main-search');
+  const panel = await search(page, 'راتب');
+  const searchIcon = page.locator('.search-box i').first();
+  await searchIcon.click();
+  await expect(panel).toBeVisible();
+  await expect(input).toBeFocused();
+  await page.locator('#theme-toggle').focus();
+  await expect(panel).toBeHidden();
+});
+
 test('mobile results remain inside the viewport without horizontal overflow', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Mobile viewport project only');
   const panel = await search(page, 'راتب');
