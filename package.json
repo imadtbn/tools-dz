@@ -20,4 +20,4 @@
     "test:search-links": "node scripts/test-search-links.mjs",
     "test:browser": "playwright test"
   }
-}\n
+}
