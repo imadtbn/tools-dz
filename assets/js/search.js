@@ -93,7 +93,7 @@
         }
         return {
             title: item.name || '',
-            source: item.category || '',
+            source: [item.categoryName, item.categoryDescription, item.category].filter(Boolean).join(' '),
             description: item.description || '',
             keywords: item.keywords || [],
             steps: [],
