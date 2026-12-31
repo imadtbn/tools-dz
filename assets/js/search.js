@@ -11,6 +11,7 @@
         'قرض': ['تمويل', 'loan', 'credit', 'crédit', 'prêt'],
         'تمويل': ['قرض', 'loan', 'credit', 'crédit'],
         'تقاعد': ['معاش', 'pension', 'retraite', 'retirement', 'cnr'],
+        'retraite': ['تقاعد', 'معاش', 'pension', 'retirement', 'cnr'],
         'معاش': ['تقاعد', 'pension', 'retraite', 'retirement', 'cnr'],
         'cnr': ['تقاعد', 'معاش', 'pension', 'retraite'],
         'بريد': ['بريد الجزائر', 'poste', 'algérie poste', 'algerie poste', 'baridimob', 'baridi mob'],
@@ -124,7 +125,8 @@
         const words = tokenize(normalized);
         if (words.includes(token)) return 1;
         if (words.some(function (word) { return word.startsWith(token) || token.startsWith(word); })) return 0.82;
-        if (token.length >= 5 && words.some(function (word) { return levenshteinWithinOne(token, word); })) return 0.68;
+        // Allow a one-character omission/typo in medium-length Arabic, French and English terms.
+        if (token.length >= 4 && words.some(function (word) { return levenshteinWithinOne(token, word); })) return 0.68;
         return normalized.includes(token) ? 0.72 : 0;
     }
 
@@ -243,7 +245,6 @@
             panel.style.top = top + 'px'; panel.style.left = Math.max(8, Math.min(rect.left, vw - rect.width - 8)) + 'px';
             panel.style.width = Math.min(rect.width, vw - 16) + 'px'; panel.style.maxHeight = Math.min(520, Math.max(120, vh - top - 8)) + 'px';
         }
-        function hide() { panel.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); }
         let suppressFocusRender = false;
         function hide(restoreFocus = false) {
             panel.classList.add('hidden');
