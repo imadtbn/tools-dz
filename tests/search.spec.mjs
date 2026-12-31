@@ -42,8 +42,15 @@ test('keyboard navigation focuses a result and Escape closes the panel', async (
   const input = page.locator('#main-search');
   await input.fill('راتب');
   await input.press('ArrowDown');
-  await expect(page.locator('#search-results .search-option:focus')).toBeVisible();
+  const focusedOption = page.locator('#search-results .search-option:focus');
+  await expect(focusedOption).toBeVisible();
+  await expect(page.locator('#search-results')).toBeVisible();
   await page.keyboard.press('Escape');
+  await expect(page.locator('#search-results')).toBeHidden();
+  await expect(input).toBeFocused();
+  await input.fill('راتب');
+  await expect(page.locator('#search-results')).toBeVisible();
+  await page.locator('body').click({ position: { x: 8, y: 8 } });
   await expect(page.locator('#search-results')).toBeHidden();
 });
 
@@ -55,5 +62,26 @@ test('mobile results remain inside the viewport without horizontal overflow', as
   expect(bounds).not.toBeNull();
   expect(bounds.x).toBeGreaterThanOrEqual(0);
   expect(bounds.x + bounds.width).toBeLessThanOrEqual(viewport.width + 1);
-  expect(await page.locator('body').evaluate(el => el.scrollWidth <= window.innerWidth)).toBeTruthy();
+  const overflow = await page.evaluate(() => {
+    const viewportWidth = document.documentElement.clientWidth;
+    return [...document.querySelectorAll('body *')]
+      .filter(element => {
+        const style = getComputedStyle(element);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && (rect.left < -1 || rect.right > viewportWidth + 1);
+      })
+      .map(element => ({
+        tag: element.tagName,
+        id: element.id,
+        className: typeof element.className === 'string' ? element.className : '',
+        left: Math.round(element.getBoundingClientRect().left),
+        right: Math.round(element.getBoundingClientRect().right),
+        width: Math.round(element.getBoundingClientRect().width)
+      }));
+  });
+  expect(overflow, JSON.stringify(overflow, null, 2)).toEqual([]);
+  expect(await page.evaluate(() =>
+    document.documentElement.scrollWidth <= document.documentElement.clientWidth
+  )).toBeTruthy();
 });
