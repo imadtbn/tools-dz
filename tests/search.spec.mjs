@@ -1,13 +1,69 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__searchDebug = [];
+    const record = (type, detail = {}) => {
+      window.__searchDebug.push({
+        type,
+        time: Math.round(performance.now()),
+        active: document.activeElement?.id || document.activeElement?.tagName || null,
+        ...detail
+      });
+    };
+    for (const type of ['pointerdown', 'focusin', 'focusout', 'input', 'keydown']) {
+      document.addEventListener(type, event => record(type, {
+        target: event.target?.id || event.target?.tagName || null,
+        related: event.relatedTarget?.id || event.relatedTarget?.tagName || null,
+        value: event.target?.id === 'main-search' ? event.target.value : undefined,
+        key: event.key
+      }), true);
+    }
+    const originalAdd = DOMTokenList.prototype.add;
+    const originalRemove = DOMTokenList.prototype.remove;
+    DOMTokenList.prototype.add = function (...tokens) {
+      const panel = document.getElementById('search-results');
+      if (panel && this === panel.classList && tokens.includes('hidden')) {
+        record('panel-hidden-added', { stack: new Error().stack });
+      }
+      return originalAdd.apply(this, tokens);
+    };
+    DOMTokenList.prototype.remove = function (...tokens) {
+      const panel = document.getElementById('search-results');
+      if (panel && this === panel.classList && tokens.includes('hidden')) {
+        record('panel-hidden-removed', { stack: new Error().stack });
+      }
+      return originalRemove.apply(this, tokens);
+    };
+  });
   const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
+  const consoleErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.stack || error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') consoleErrors.push(message.text());
+  });
   await page.goto('/');
   await expect(page.locator('#main-search')).toBeVisible();
   await expect.poll(() => page.locator('#main-search').getAttribute('data-search-initialized')).toBe('true');
   await expect(page.locator('#popular-tools-container .tool-card').first()).toBeVisible();
-  expect(pageErrors).toEqual([]);
+  expect(pageErrors, 'Browser page errors').toEqual([]);
+  expect(consoleErrors, 'Browser console errors').toEqual([]);
+});
+
+test.afterEach(async ({ page }, testInfo) => {
+  if (testInfo.status === testInfo.expectedStatus) return;
+  const diagnostics = await page.evaluate(() => ({
+    events: window.__searchDebug || [],
+    inputValue: document.querySelector('#main-search')?.value,
+    expanded: document.querySelector('#main-search')?.getAttribute('aria-expanded'),
+    panelClass: document.querySelector('#search-results')?.className,
+    panelParent: document.querySelector('#search-results')?.parentElement?.tagName
+  })).catch(error => ({ captureError: error.message }));
+  await testInfo.attach('search-event-diagnostics', {
+    body: Buffer.from(JSON.stringify(diagnostics, null, 2)),
+    contentType: 'application/json'
+  });
+  console.error('SEARCH_EVENT_DIAGNOSTICS ' + JSON.stringify(diagnostics));
 });
 
 async function search(page, query) {
