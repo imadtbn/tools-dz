@@ -296,14 +296,31 @@
                 input.focus(); position();
             }
         });
-        // The results panel is portaled to <body>, so treat the input and panel
-        // as one logical search region for pointer and keyboard focus handling.
+        // The input has a decorative search icon layered over it, while the
+        // results panel is portaled to <body>. Treat the complete search box
+        // and the panel as one logical region instead of comparing event.target
+        // with the input node (which can be an overlaid child or wrapper).
+        const searchRegion = input.closest('.search-box') || input.parentElement;
+        function isInsideSearchRegion(event) {
+            const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+            return path.includes(input) || path.includes(searchRegion) || path.includes(panel)
+                || input.contains(event.target) || Boolean(searchRegion?.contains(event.target))
+                || panel.contains(event.target);
+        }
         document.addEventListener('pointerdown', event => {
-            if (event.target !== input && !panel.contains(event.target)) hide();
-        });
-        document.addEventListener('focusin', event => {
-            if (event.target !== input && !panel.contains(event.target)) hide();
-        });
+            if (!isInsideSearchRegion(event)) hide();
+        }, true);
+
+        // Focus may move from the input into a result (or back) without
+        // leaving the logical search region. Close only when focus actually
+        // leaves both portaled elements; this avoids a global focusin race.
+        function handleSearchFocusOut(event) {
+            const next = event.relatedTarget;
+            if (next === input || panel.contains(next) || searchRegion?.contains(next)) return;
+            hide();
+        }
+        input.addEventListener('focusout', handleSearchFocusOut);
+        panel.addEventListener('focusout', handleSearchFocusOut);
         window.addEventListener('scroll', position, { passive: true, capture: true });
         window.addEventListener('resize', position, { passive: true });
         if (window.visualViewport) {
