@@ -296,32 +296,19 @@
                 input.focus(); position();
             }
         });
-        // A blur callback may run after a new input event and hide fresh results.
-        // Track the render cycle so only the blur that caused the focus transition can close.
-        let renderVersion = 0;
-        const renderCurrent = render;
-        render = function (value) {
-            renderVersion += 1;
-            renderCurrent(value);
-        };
-        input.addEventListener('blur', () => {
-            const blurVersion = renderVersion;
-            window.setTimeout(() => {
-                if (blurVersion !== renderVersion) return;
-                const active = document.activeElement;
-                if (!panel.contains(active) && active !== input) hide();
-            }, 180);
+        // The results panel is portaled to <body>, so treat the input and panel
+        // as one logical search region for pointer and keyboard focus handling.
+        document.addEventListener('pointerdown', event => {
+            if (event.target !== input && !panel.contains(event.target)) hide();
         });
-        panel.addEventListener('focusout', () => {
-            const blurVersion = renderVersion;
-            window.setTimeout(() => {
-                if (blurVersion !== renderVersion) return;
-                if (!panel.contains(document.activeElement) && document.activeElement !== input) hide();
-            }, 180);
+        document.addEventListener('focusin', event => {
+            if (event.target !== input && !panel.contains(event.target)) hide();
         });
         window.addEventListener('scroll', position, { passive: true, capture: true });
         window.addEventListener('resize', position, { passive: true });
-        if (window.visualViewport) { window.visualViewport.addEventListener('resize', position); window.visualViewport.addEventListener('scroll', position); }
-        document.addEventListener('pointerdown', event => { if (event.target !== input && !panel.contains(event.target)) hide(); });
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', position);
+            window.visualViewport.addEventListener('scroll', position);
+        }
     };
 })();
