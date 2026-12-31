@@ -234,6 +234,8 @@
         input.dataset.searchInitialized = 'true';
         const tools = Array.isArray(toolsData) ? toolsData : [], procedures = Array.isArray(proceduresData) ? proceduresData : [];
         document.body.appendChild(panel);
+        panel.setAttribute('role', 'listbox');
+        panel.setAttribute('aria-label', 'نتائج البحث والاقتراحات');
         function position() {
             if (panel.classList.contains('hidden')) return;
             const rect = input.getBoundingClientRect(), vh = window.visualViewport?.height || window.innerHeight, vw = window.visualViewport?.width || window.innerWidth;
@@ -262,7 +264,8 @@
         input.addEventListener('input', event => render(event.target.value));
         input.addEventListener('focus', () => render(input.value));
         input.addEventListener('keydown', event => {
-            if (event.key === 'ArrowDown') { event.preventDefault(); if (panel.classList.contains('hidden')) render(input.value); focusOption(1); }
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (panel.classList.contains('hidden')) render(input.value); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
+            if (event.key === 'Enter' && !panel.classList.contains('hidden')) { const first = panel.querySelector('.search-option'); if (first) { event.preventDefault(); first.click(); } }
             if (event.key === 'Escape') hide();
         });
         panel.addEventListener('keydown', event => {
