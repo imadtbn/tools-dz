@@ -5,7 +5,8 @@
   "description": "منصة أدوات رقمية للمستخدم الجزائري",
   "scripts": {
     "validate": "node scripts/validate.mjs",
-    "sitemap": "node scripts/generate-sitemap.mjs",\n    "search-index": "node scripts/generate-search-index.mjs",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "search-index": "node scripts/generate-search-index.mjs",
     "seo": "node scripts/enhance-seo.mjs",
     "test": "npm run search-index && npm run validate && npm run test:quran-khatma && npm run test:quran-khatma-page && npm run test:paint-calculator && npm run test:tiles-calculator && npm run test:electricity-calculator && npm run test:social-video-helper && npm run test:search-engine && npm run test:search-index",
     "test:quran-khatma": "node scripts/test-quran-khatma.mjs",
@@ -14,6 +15,7 @@
     "test:tiles-calculator": "node scripts/test-tiles-calculator.mjs",
     "test:electricity-calculator": "node scripts/test-electricity-calculator.mjs",
     "test:social-video-helper": "node scripts/test-social-video-link-helper.mjs",
-    "test:search-engine": "node scripts/test-search-engine.mjs",\n    "test:search-index": "node scripts/test-search-index.mjs"
+    "test:search-engine": "node scripts/test-search-engine.mjs",
+    "test:search-index": "node scripts/test-search-index.mjs"
   }
 }

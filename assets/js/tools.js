@@ -2,7 +2,8 @@
     'use strict';
     let toolsPromise;
     let categoriesPromise;
-    let proceduresPromise;\n    let searchIndexPromise;
+    let proceduresPromise;
+    let searchIndexPromise;
 
     async function fetchJson(path) {
         const response = await fetch(resolveUrl(path));
