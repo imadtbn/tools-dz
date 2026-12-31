@@ -1,7 +1,7 @@
 (() => {
     'use strict';
 
-    const ARABIC_DIACRITICS = /[\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+    const ARABIC_DIACRITICS = /[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED]/g;
 
     function normalize(value = '') {
         return String(value)
@@ -86,67 +86,64 @@
             ...tools.map(item => ({ item, type: 'tool', text: normalize(searchableText(item, 'tool')) }))
         ];
 
+        // Render the panel at document level so ancestor overflow and stacking
+        // contexts (hero isolation, transforms, sticky headers) cannot clip it.
+        document.body.appendChild(searchResults);
+
+        function positionResults() {
+            if (searchResults.classList.contains('hidden')) return;
+            const rect = searchInput.getBoundingClientRect();
+            const viewportHeight = window.visualViewport?.height || window.innerHeight;
+            const viewportWidth = window.visualViewport?.width || window.innerWidth;
+            const margin = 8;
+            const top = Math.min(rect.bottom + 6, viewportHeight - margin);
+            const availableBelow = Math.max(120, viewportHeight - top - margin);
+            searchResults.style.top = `${top}px`;
+            searchResults.style.left = `${Math.max(margin, Math.min(rect.left, viewportWidth - rect.width - margin))}px`;
+            searchResults.style.width = `${Math.min(rect.width, viewportWidth - margin * 2)}px`;
+            searchResults.style.maxHeight = `${Math.min(520, availableBelow)}px`;
+        }
+
+        function hideResults() {
+            searchResults.classList.add('hidden');
+            searchInput.setAttribute('aria-expanded', 'false');
+        }
+
         function search(value) {
             const query = normalize(value);
             if (!query) {
                 searchResults.classList.add('hidden');
                 searchResults.innerHTML = '';
+                searchInput.setAttribute('aria-expanded', 'false');
                 return;
             }
             const results = index
                 .filter(entry => entry.text.includes(query))
                 .slice(0, 12);
             renderSearchResults(searchResults, results, value.trim());
+            searchInput.setAttribute('aria-expanded', 'true');
+            positionResults();
         }
 
+        searchInput.setAttribute('aria-haspopup', 'listbox');
+        searchInput.setAttribute('aria-expanded', 'false');
         searchInput.addEventListener('input', event => search(event.target.value));
         searchInput.addEventListener('focus', () => {
             if (searchInput.value.trim()) search(searchInput.value);
         });
         searchInput.addEventListener('blur', () => {
-            setTimeout(() => searchResults.classList.add('hidden'), 200);
+            window.setTimeout(hideResults, 180);
+        });
+
+        // Keep the overlay aligned while the document or mobile visual viewport moves.
+        window.addEventListener('scroll', positionResults, { passive: true, capture: true });
+        window.addEventListener('resize', positionResults, { passive: true });
+        window.visualViewport?.addEventListener('resize', positionResults, { passive: true });
+        window.visualViewport?.addEventListener('scroll', positionResults, { passive: true });
+
+        document.addEventListener('pointerdown', event => {
+            if (event.target === searchInput || searchResults.contains(event.target)) return;
+            hideResults();
         });
     };
-
-    const searchStyles = document.createElement('style');
-    searchStyles.textContent = `
-        .search-results-dropdown {
-            position: absolute;
-            top: calc(100% + 5px);
-            left: 0;
-            right: 0;
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-            max-height: min(70vh, 520px);
-            overflow-y: auto;
-            z-index: 1000;
-        }
-        .search-group-title {
-            padding: 0.75rem 1rem 0.4rem;
-            color: var(--primary-color);
-            font-size: 0.9rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .search-item {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            padding: 0.85rem 1rem;
-            text-decoration: none;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-color);
-            transition: background-color 0.2s;
-        }
-        .search-item:hover { background-color: var(--bg-color); }
-        .search-icon { flex: 0 0 2rem; font-size: 1.35rem; text-align: center; color: var(--primary-color); }
-        .search-item-content { min-width: 0; flex: 1; }
-        .search-item-content strong, .search-item-content span { display: block; }
-        .search-item-content strong { color: var(--primary-color); margin-bottom: 0.15rem; }
-        .search-item-content span { color: var(--text-muted); font-size: 0.85rem; white-space: normal; }
-        .search-item-arrow { color: var(--primary-color); font-size: 1.2rem; }
-        .search-empty { display: block; text-align: center; color: var(--text-muted); }
-    `;
-    document.head.appendChild(searchStyles);
 })();
