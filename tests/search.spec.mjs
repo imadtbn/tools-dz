@@ -124,8 +124,12 @@ test('keyboard navigation focuses a result and Escape closes the panel', async (
 test('search remains open when interacting inside its decorated input region', async ({ page }) => {
   const input = page.locator('#main-search');
   const panel = await search(page, 'راتب');
-  const searchIcon = page.locator('.search-box i').first();
-  await searchIcon.click();
+  // The magnifier is decorative and sits beneath the full-width input.
+  // Click the input's icon coordinate without asking Playwright to hit-test
+  // the decorative icon as a separate interactive target.
+  const iconBounds = await page.locator('.search-box i').first().boundingBox();
+  expect(iconBounds).not.toBeNull();
+  await page.mouse.click(iconBounds.x + iconBounds.width / 2, iconBounds.y + iconBounds.height / 2);
   await expect(panel).toBeVisible();
   await expect(input).toBeFocused();
   await page.locator('#theme-toggle').focus();
