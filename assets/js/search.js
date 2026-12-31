@@ -296,14 +296,35 @@
                 input.focus(); position();
             }
         });
-        // The results panel is portaled to <body>, so treat the input and panel
-        // as one logical search region for pointer and keyboard focus handling.
+        // Keep the search open while the user interacts with the search box
+        // or its portaled results. Pointer dismissal is enough for outside
+        // clicks; focus changes are handled without closing on programmatic
+        // focus restoration or on focus transitions within the component.
+        const searchRegion = input.closest('.search-box') || input.parentElement;
+        function isSearchTarget(target) {
+            return Boolean(target && (
+                target === input ||
+                input.contains(target) ||
+                searchRegion?.contains(target) ||
+                panel.contains(target)
+            ));
+        }
         document.addEventListener('pointerdown', event => {
-            if (event.target !== input && !panel.contains(event.target)) hide();
-        });
-        document.addEventListener('focusin', event => {
-            if (event.target !== input && !panel.contains(event.target)) hide();
-        });
+            if (!isSearchTarget(event.target)) hide();
+        }, true);
+
+        function handleSearchFocusOut(event) {
+            const next = event.relatedTarget;
+            if (isSearchTarget(next)) return;
+            // relatedTarget can be null when the browser changes focus
+            // between documents or removes a focused node. Defer the check
+            // until the browser has completed the focus transition.
+            queueMicrotask(() => {
+                if (!isSearchTarget(document.activeElement)) hide();
+            });
+        }
+        input.addEventListener('focusout', handleSearchFocusOut);
+        panel.addEventListener('focusout', handleSearchFocusOut);
         window.addEventListener('scroll', position, { passive: true, capture: true });
         window.addEventListener('resize', position, { passive: true });
         if (window.visualViewport) {

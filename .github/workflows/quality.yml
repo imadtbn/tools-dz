@@ -30,6 +30,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Run desktop and mobile browser tests
         run: npm run test:browser
+      - name: Upload Playwright diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-diagnostics-${{ github.run_number }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Ensure generated search index is committed
         run: git diff --exit-code -- data/search-index.json
       - name: Ensure generated sitemaps are committed
