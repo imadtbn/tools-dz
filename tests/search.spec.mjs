@@ -15,6 +15,7 @@ async function search(page, query) {
   await input.fill(query);
   const panel = page.locator('#search-results');
   await expect(panel).toBeVisible();
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
   return panel;
 }
 
