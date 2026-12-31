@@ -296,28 +296,32 @@
                 input.focus(); position();
             }
         });
-        // The input has a decorative search icon layered over it, while the
-        // results panel is portaled to <body>. Treat the complete search box
-        // and the panel as one logical region instead of comparing event.target
-        // with the input node (which can be an overlaid child or wrapper).
+        // Keep the search open while the user interacts with the search box
+        // or its portaled results. Pointer dismissal is enough for outside
+        // clicks; focus changes are handled without closing on programmatic
+        // focus restoration or on focus transitions within the component.
         const searchRegion = input.closest('.search-box') || input.parentElement;
-        function isInsideSearchRegion(event) {
-            const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
-            return path.includes(input) || path.includes(searchRegion) || path.includes(panel)
-                || input.contains(event.target) || Boolean(searchRegion?.contains(event.target))
-                || panel.contains(event.target);
+        function isSearchTarget(target) {
+            return Boolean(target && (
+                target === input ||
+                input.contains(target) ||
+                searchRegion?.contains(target) ||
+                panel.contains(target)
+            ));
         }
         document.addEventListener('pointerdown', event => {
-            if (!isInsideSearchRegion(event)) hide();
+            if (!isSearchTarget(event.target)) hide();
         }, true);
 
-        // Focus may move from the input into a result (or back) without
-        // leaving the logical search region. Close only when focus actually
-        // leaves both portaled elements; this avoids a global focusin race.
         function handleSearchFocusOut(event) {
             const next = event.relatedTarget;
-            if (next === input || panel.contains(next) || searchRegion?.contains(next)) return;
-            hide();
+            if (isSearchTarget(next)) return;
+            // relatedTarget can be null when the browser changes focus
+            // between documents or removes a focused node. Defer the check
+            // until the browser has completed the focus transition.
+            queueMicrotask(() => {
+                if (!isSearchTarget(document.activeElement)) hide();
+            });
         }
         input.addEventListener('focusout', handleSearchFocusOut);
         panel.addEventListener('focusout', handleSearchFocusOut);
