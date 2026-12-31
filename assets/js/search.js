@@ -68,7 +68,12 @@
     function getQueryAlternatives(token) {
         const alternatives = [token];
         Object.keys(SYNONYMS).forEach(function (key) {
-            if (normalize(key) === token) alternatives.push.apply(alternatives, SYNONYMS[key]);
+            const normalizedKey = normalize(key);
+            const normalizedValues = SYNONYMS[key].map(normalize);
+            if (normalizedKey === token || normalizedValues.includes(token)) {
+                alternatives.push(key);
+                alternatives.push.apply(alternatives, SYNONYMS[key]);
+            }
         });
         return Array.from(new Set(alternatives.map(normalize).filter(Boolean)));
     }
