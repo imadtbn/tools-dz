@@ -21,5 +21,7 @@ jobs:
       - name: Generate XML and HTML sitemaps
         run: npm run sitemap
       - run: npm test
+      - name: Ensure generated search index is committed
+        run: git diff --exit-code -- data/search-index.json
       - name: Ensure generated sitemaps are committed
         run: git diff --exit-code -- sitemap.xml pages/sitemap.html

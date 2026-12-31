@@ -3,6 +3,7 @@
     let toolsPromise;
     let categoriesPromise;
     let proceduresPromise;
+    let searchIndexPromise;
 
     async function fetchJson(path) {
         const response = await fetch(resolveUrl(path));
@@ -109,7 +110,19 @@
                     ? favoriteCards.join('')
                     : '<p class="empty-state">لا توجد عناصر في المفضلة حاليًا. أضف الأدوات والمنصات التي تستخدمها كثيرًا لتجدها هنا بسرعة.</p>';
             }
-            window.initSearch?.(tools, procedures);
+            const searchIndex = await getSearchIndex().catch(error => {
+                console.warn('Central search index unavailable; using source data fallback.', error);
+                const categoriesById = new Map(categories.map(category => [category.id, category]));
+                return {
+                    tools: tools.map(tool => ({
+                        ...tool,
+                        categoryName: categoriesById.get(tool.category)?.name || '',
+                        categoryDescription: categoriesById.get(tool.category)?.description || ''
+                    })),
+                    procedures
+                };
+            });
+            window.initSearch?.(searchIndex.tools, searchIndex.procedures);
         } catch (error) {
             console.error('Failed to initialize tool registry', error);
             document.querySelectorAll('#categories-container, #popular-tools-container, #new-tools-container, #all-tools-container, #favorites-container').forEach(container => {
@@ -134,6 +147,6 @@
         }
     });
 
-    window.ToolRegistry = { getTools, getCategories, getProcedures, createToolCard, renderTools };
+    window.ToolRegistry = { getTools, getCategories, getProcedures, getSearchIndex, createToolCard, renderTools };
     document.addEventListener('DOMContentLoaded', initPage);
 })();
