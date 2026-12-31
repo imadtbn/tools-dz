@@ -18,6 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm install --ignore-scripts
+      - name: Validate package manifest
+        run: node -e "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8'))"
       - name: Generate XML and HTML sitemaps
         run: npm run sitemap
       - name: Run repository and search regression tests
