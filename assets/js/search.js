@@ -296,7 +296,14 @@
                 input.focus(); position();
             }
         });
-        input.addEventListener('blur', () => window.setTimeout(() => { if (!panel.contains(document.activeElement)) hide(); }, 120));
+        // Moving keyboard focus from the input into the result panel must not close it.
+        input.addEventListener('blur', () => window.setTimeout(() => {
+            const active = document.activeElement;
+            if (!panel.contains(active) && active !== input) hide();
+        }, 160));
+        panel.addEventListener('focusout', () => window.setTimeout(() => {
+            if (!panel.contains(document.activeElement) && document.activeElement !== input) hide();
+        }, 160));
         window.addEventListener('scroll', position, { passive: true, capture: true });
         window.addEventListener('resize', position, { passive: true });
         if (window.visualViewport) { window.visualViewport.addEventListener('resize', position); window.visualViewport.addEventListener('scroll', position); }
