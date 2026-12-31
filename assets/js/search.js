@@ -180,98 +180,113 @@
     }
 
     function escapeHtml(value) {
-        return String(value || '')
-            .replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-            .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
-            .replaceAll("'", '&#039;');
+        return String(value || '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
     }
-
-    function renderSearchResults(container, results, query) {
+    function highlightText(value, query) {
+        const text = String(value || ''), terms = Array.from(new Set(tokenize(query).filter(term => term.length > 1)));
+        if (!terms.length) return escapeHtml(text);
+        const pattern = terms.map(term => term.replace(/[.*+?^$()|[\]\\]/g, '\\$&')).join('|');
+        const matcher = new RegExp('(' + pattern + ')', 'giu');
+        return text.split(matcher).map(part => terms.some(term => normalize(part) === term)
+            ? '<mark class="search-highlight">' + escapeHtml(part) + '</mark>' : escapeHtml(part)).join('');
+    }
+    function getSuggestions(tools, procedures, query) {
+        const values = procedures.map(item => item.title).concat(tools.filter(item => item.status !== 'inactive').map(item => item.name));
+        const terms = tokenize(query), suggestions = [];
+        values.forEach(value => {
+            const candidate = String(value || '').trim(), normalized = normalize(candidate);
+            if (!candidate || normalized.length < 3 || normalized === normalize(query)) return;
+            if (terms.length && !terms.some(term => normalized.includes(term) || term.includes(normalized))) return;
+            if (!suggestions.some(item => normalize(item) === normalized)) suggestions.push(candidate);
+        });
+        return suggestions.slice(0, 5);
+    }
+    function renderSearchResults(container, results, query, total, expanded, suggestions) {
         container.classList.remove('hidden');
+        const suggestionHtml = suggestions.length ? '<section class="search-suggestions"><h3 class="search-group-title">اقتراحات البحث</h3><div class="search-suggestion-list">'
+            + suggestions.map(value => '<button type="button" class="search-suggestion search-option" data-query="' + escapeHtml(value) + '">' + escapeHtml(value) + '</button>').join('') + '</div></section>' : '';
         if (!results.length) {
-            container.innerHTML = '<div class="search-item search-empty">لا توجد منصات أو أدوات مطابقة لـ «' + escapeHtml(query) + '»</div>';
+            container.innerHTML = suggestionHtml + '<div class="search-item search-empty" role="status">لا توجد نتائج مطابقة لـ «' + escapeHtml(query) + '»</div>';
             return;
         }
         const groups = [
-            { type: 'procedure', label: 'منصات وخدمات رقمية', items: results.filter(function (result) { return result.type === 'procedure'; }) },
-            { type: 'tool', label: 'أدوات مساعدة', items: results.filter(function (result) { return result.type === 'tool'; }) }
-        ].filter(function (group) { return group.items.length; });
-        container.innerHTML = groups.map(function (group) {
-            return '<div class="search-group" data-result-type="' + group.type + '">'
-                + '<h3 class="search-group-title">' + group.label + '</h3>'
-                + group.items.map(function (result) {
-                    const item = result.item;
-                    const type = result.type;
-                    const title = type === 'procedure' ? item.title : item.name;
-                    const description = type === 'procedure' ? item.sourceName + ' — ' + item.description : item.description;
-                    const url = type === 'procedure' ? item.sourceUrl : resolveUrl(item.url);
-                    return '<a href="' + escapeHtml(url) + '" class="search-item" target="' + (type === 'procedure' ? '_blank' : '_self') + '" rel="' + (type === 'procedure' ? 'noopener noreferrer' : '') + '">'
-                        + '<span class="search-icon" aria-hidden="true">' + (item.icon || '<i class="fa-solid fa-link"></i>') + '</span>'
-                        + '<span class="search-item-content"><strong>' + escapeHtml(title) + '</strong>'
-                        + '<span>' + escapeHtml(String(description || '').substring(0, 120)) + (String(description || '').length > 120 ? '…' : '') + '</span></span>'
-                        + '<span class="search-item-arrow" aria-hidden="true">←</span></a>';
-                }).join('')
-                + '</div>';
-        }).join('');
+            { type: 'procedure', label: 'منصات وخدمات رقمية', items: results.filter(item => item.type === 'procedure') },
+            { type: 'tool', label: 'أدوات مساعدة', items: results.filter(item => item.type === 'tool') }
+        ].filter(group => group.items.length);
+        const html = groups.map(group => '<section class="search-group"><h3 class="search-group-title">' + group.label + '</h3>'
+            + group.items.map(result => {
+                const item = result.item, isProcedure = result.type === 'procedure';
+                const title = isProcedure ? item.title : item.name;
+                const description = isProcedure ? [item.sourceName, item.description].filter(Boolean).join(' — ') : item.description;
+                const url = isProcedure ? item.sourceUrl : resolveUrl(item.url);
+                return '<a role="option" class="search-item search-option" href="' + escapeHtml(url) + '" target="' + (isProcedure ? '_blank' : '_self') + '" rel="' + (isProcedure ? 'noopener noreferrer' : '') + '">'
+                    + '<span class="search-icon" aria-hidden="true">' + (item.icon || '') + '</span><span class="search-item-content"><strong>' + highlightText(title, query) + '</strong><span>'
+                    + highlightText(String(description || '').slice(0, 140), query) + '</span></span><span class="search-item-arrow" aria-hidden="true">←</span></a>';
+            }).join('') + '</section>').join('');
+        const more = !expanded && total > results.length ? '<button type="button" class="search-more search-option" data-action="show-all">عرض جميع النتائج (' + total + ')</button>'
+            : (expanded && total > 12 ? '<button type="button" class="search-more search-option" data-action="show-less">عرض نتائج أقل</button>' : '');
+        container.innerHTML = suggestionHtml + html + more;
     }
-
-    window.ToolsDZSearchEngine = { normalize: normalize, tokenize: tokenize, scoreEntry: scoreEntry, rankResults: rankResults };
-
+    window.ToolsDZSearchEngine = { normalize, tokenize, scoreEntry, rankResults, highlightText, getSuggestions };
     window.initSearch = function (toolsData, proceduresData) {
-        const searchInput = document.getElementById('main-search');
-        const searchResults = document.getElementById('search-results');
-        if (!searchInput || !searchResults || searchInput.dataset.searchInitialized === 'true') return;
-        searchInput.dataset.searchInitialized = 'true';
-        const tools = Array.isArray(toolsData) ? toolsData : [];
-        const procedures = Array.isArray(proceduresData) ? proceduresData : [];
-        document.body.appendChild(searchResults);
-
-        function positionResults() {
-            if (searchResults.classList.contains('hidden')) return;
-            const rect = searchInput.getBoundingClientRect();
-            const viewportHeight = window.visualViewport && window.visualViewport.height || window.innerHeight;
-            const viewportWidth = window.visualViewport && window.visualViewport.width || window.innerWidth;
-            const margin = 8;
-            const top = Math.min(rect.bottom + 6, viewportHeight - margin);
-            const availableBelow = Math.max(120, viewportHeight - top - margin);
-            searchResults.style.top = top + 'px';
-            searchResults.style.left = Math.max(margin, Math.min(rect.left, viewportWidth - rect.width - margin)) + 'px';
-            searchResults.style.width = Math.min(rect.width, viewportWidth - margin * 2) + 'px';
-            searchResults.style.maxHeight = Math.min(520, availableBelow) + 'px';
+        const input = document.getElementById('main-search'), panel = document.getElementById('search-results');
+        if (!input || !panel || input.dataset.searchInitialized === 'true') return;
+        input.dataset.searchInitialized = 'true';
+        const tools = Array.isArray(toolsData) ? toolsData : [], procedures = Array.isArray(proceduresData) ? proceduresData : [];
+        document.body.appendChild(panel);
+        panel.setAttribute('role', 'listbox');
+        panel.setAttribute('aria-label', 'نتائج البحث والاقتراحات');
+        function position() {
+            if (panel.classList.contains('hidden')) return;
+            const rect = input.getBoundingClientRect(), vh = window.visualViewport?.height || window.innerHeight, vw = window.visualViewport?.width || window.innerWidth;
+            const top = Math.min(rect.bottom + 6, vh - 8);
+            panel.style.top = top + 'px'; panel.style.left = Math.max(8, Math.min(rect.left, vw - rect.width - 8)) + 'px';
+            panel.style.width = Math.min(rect.width, vw - 16) + 'px'; panel.style.maxHeight = Math.min(520, Math.max(120, vh - top - 8)) + 'px';
         }
-
-        function hideResults() {
-            searchResults.classList.add('hidden');
-            searchInput.setAttribute('aria-expanded', 'false');
-        }
-
-        function search(value) {
-            const query = normalize(value);
-            if (!query) {
-                searchResults.classList.add('hidden');
-                searchResults.innerHTML = '';
-                searchInput.setAttribute('aria-expanded', 'false');
-                return;
+        function hide() { panel.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); }
+        function render(value) {
+            const query = String(value || '').trim();
+            if (!query) renderSearchResults(panel, [], '', 0, false, getSuggestions(tools.filter(item => item.featured), procedures, ''));
+            else {
+                const all = rankResults(tools, procedures, query, Number.MAX_SAFE_INTEGER);
+                renderSearchResults(panel, all.slice(0, 12), query, all.length, false, getSuggestions(tools, procedures, query));
             }
-            renderSearchResults(searchResults, rankResults(tools, procedures, query, 12), String(value).trim());
-            searchInput.setAttribute('aria-expanded', 'true');
-            positionResults();
+            input.setAttribute('aria-expanded', 'true'); position();
         }
-
-        searchInput.setAttribute('aria-haspopup', 'listbox');
-        searchInput.setAttribute('aria-expanded', 'false');
-        searchInput.addEventListener('input', function (event) { search(event.target.value); });
-        searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) search(searchInput.value); });
-        searchInput.addEventListener('blur', function () { window.setTimeout(hideResults, 180); });
-        window.addEventListener('scroll', positionResults, { passive: true, capture: true });
-        window.addEventListener('resize', positionResults, { passive: true });
-        if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', positionResults, { passive: true });
-            window.visualViewport.addEventListener('scroll', positionResults, { passive: true });
+        function focusOption(direction) {
+            const options = Array.from(panel.querySelectorAll('.search-option'));
+            if (!options.length) return;
+            const current = options.indexOf(document.activeElement);
+            options[(current + direction + options.length) % options.length].focus();
         }
-        document.addEventListener('pointerdown', function (event) {
-            if (event.target === searchInput || searchResults.contains(event.target)) return;
-            hideResults();
+        input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
+        input.setAttribute('aria-controls', 'search-results'); input.setAttribute('aria-haspopup', 'listbox'); input.setAttribute('aria-expanded', 'false');
+        input.addEventListener('input', event => render(event.target.value));
+        input.addEventListener('focus', () => render(input.value));
+        input.addEventListener('keydown', event => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (panel.classList.contains('hidden')) render(input.value); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
+            if (event.key === 'Enter' && !panel.classList.contains('hidden')) { const first = panel.querySelector('.search-option'); if (first) { event.preventDefault(); first.click(); } }
+            if (event.key === 'Escape') hide();
         });
+        panel.addEventListener('keydown', event => {
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
+            if (event.key === 'Escape') { event.preventDefault(); hide(); input.focus(); }
+        });
+        panel.addEventListener('click', event => {
+            const suggestion = event.target.closest('.search-suggestion');
+            if (suggestion) { input.value = suggestion.dataset.query; input.focus(); render(input.value); return; }
+            const action = event.target.closest('[data-action]');
+            if (action) {
+                const all = rankResults(tools, procedures, input.value, Number.MAX_SAFE_INTEGER);
+                const expanded = action.dataset.action === 'show-all';
+                renderSearchResults(panel, expanded ? all : all.slice(0, 12), input.value, all.length, expanded, getSuggestions(tools, procedures, input.value));
+                input.focus(); position();
+            }
+        });
+        input.addEventListener('blur', () => window.setTimeout(() => { if (!panel.contains(document.activeElement)) hide(); }, 120));
+        window.addEventListener('scroll', position, { passive: true, capture: true });
+        window.addEventListener('resize', position, { passive: true });
+        if (window.visualViewport) { window.visualViewport.addEventListener('resize', position); window.visualViewport.addEventListener('scroll', position); }
+        document.addEventListener('pointerdown', event => { if (event.target !== input && !panel.contains(event.target)) hide(); });
     };
 })();
