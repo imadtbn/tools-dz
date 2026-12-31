@@ -56,4 +56,12 @@ for (const target of localTargets) {
 assert.equal(index.tools.length, tools.length, 'Search index must include every tool');
 assert.equal(index.procedures.length, procedures.length, 'Search index must include every procedure');
 assert.deepEqual(errors, [], errors.join('\n'));
-const inconclusive = externalResults.filter(item => item.error || item.status === 403 || item.status === 429 || item.status >= 500).length;\nconsole.log('Search links: ' + localTargets.size + ' local targets checked; ' + procedures.length + ' external HTTPS links checked (' + inconclusive + ' inconclusive responses); search-index coverage passed.');
+const inconclusive = externalResults.filter(item =>
+  item.error || item.status === 403 || item.status === 429 || item.status >= 500
+).length;
+
+console.log(
+  'Search links: ' + localTargets.size + ' local targets checked; '
+  + procedures.length + ' external HTTPS links checked ('
+  + inconclusive + ' inconclusive responses); search-index coverage passed.'
+);
