@@ -120,3 +120,12 @@
         transition: none;
     }
 }
+
+/* Phase 4: search suggestions, match highlighting and keyboard focus. */
+.search-results-dropdown .search-highlight{background:rgba(255,193,7,.34);border-radius:3px;font-weight:800}
+.search-results-dropdown .search-suggestions{padding-bottom:.35rem;border-bottom:1px solid var(--border-color)}
+.search-results-dropdown .search-suggestion-list{display:flex;flex-wrap:wrap;gap:.45rem;padding:.65rem .85rem .8rem}
+.search-results-dropdown .search-suggestion{border:1px solid var(--border-color);border-radius:999px;padding:.35rem .7rem;color:var(--text-color);background:var(--bg-color);font:inherit;font-size:.82rem;cursor:pointer}
+.search-results-dropdown .search-suggestion:hover,.search-results-dropdown .search-suggestion:focus-visible{color:var(--primary-color);border-color:var(--primary-color)}
+.search-results-dropdown .search-option:focus-visible{outline:2px solid var(--primary-color);outline-offset:-3px;background:var(--bg-color)}
+.search-results-dropdown .search-more{display:block;width:100%;min-height:46px;padding:.7rem 1rem;border:0;border-top:1px solid var(--border-color);color:var(--primary-color);background:var(--surface-color);font:inherit;font-weight:700;cursor:pointer}

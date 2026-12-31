@@ -19,6 +19,9 @@ const hasProcedure = (query, urlPart) => engine.rankResults(tools, procedures, q
 assert.equal(engine.normalize('إِدَارَة'), 'اداره', 'Arabic hamza and diacritics should normalize');
 assert.equal(engine.normalize('مُحَوِّل الوَحَدَات'), 'محول الوحدات', 'Arabic diacritics should be removed');
 assert.equal(engine.normalize('Électricité'), 'electricite', 'Latin accents should normalize');
+assert.ok(engine.highlightText('salary calculator', 'salary').includes('<mark class="search-highlight">salary</mark>'));
+assert.equal(engine.highlightText('<script>', 'missing'), '&lt;script&gt;');
+assert.ok(Array.isArray(engine.getSuggestions(tools, procedures, 'salary')));
 
 assert.equal(top('حاسبة السعرات').item.id, 'calorie-calculator', 'Exact title should rank first');
 assert.equal(top('راتب').item.id, 'salary-calculator', 'Arabic salary query should find salary calculator');
