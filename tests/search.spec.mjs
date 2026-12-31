@@ -2,6 +2,16 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
+    // Keep browser-managed PWA lifecycle out of search interaction tests.
+    // A first Service Worker controller can reload the page mid-test and clear the typed query.
+    Object.defineProperty(navigator, 'serviceWorker', {
+      configurable: true,
+      value: {
+        controller: null,
+        register: async () => ({ waiting: null, addEventListener() {} }),
+        addEventListener() {}
+      }
+    });
     window.__searchDebug = [];
     const record = (type, detail = {}) => {
       window.__searchDebug.push({
