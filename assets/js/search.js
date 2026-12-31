@@ -11,6 +11,7 @@
         'قرض': ['تمويل', 'loan', 'credit', 'crédit', 'prêt'],
         'تمويل': ['قرض', 'loan', 'credit', 'crédit'],
         'تقاعد': ['معاش', 'pension', 'retraite', 'retirement', 'cnr'],
+        'retraite': ['تقاعد', 'معاش', 'pension', 'retirement', 'cnr'],
         'معاش': ['تقاعد', 'pension', 'retraite', 'retirement', 'cnr'],
         'cnr': ['تقاعد', 'معاش', 'pension', 'retraite'],
         'بريد': ['بريد الجزائر', 'poste', 'algérie poste', 'algerie poste', 'baridimob', 'baridi mob'],
@@ -124,7 +125,8 @@
         const words = tokenize(normalized);
         if (words.includes(token)) return 1;
         if (words.some(function (word) { return word.startsWith(token) || token.startsWith(word); })) return 0.82;
-        if (token.length >= 5 && words.some(function (word) { return levenshteinWithinOne(token, word); })) return 0.68;
+        // Allow a one-character omission/typo in medium-length Arabic, French and English terms.
+        if (token.length >= 4 && words.some(function (word) { return levenshteinWithinOne(token, word); })) return 0.68;
         return normalized.includes(token) ? 0.72 : 0;
     }
 
@@ -243,7 +245,15 @@
             panel.style.top = top + 'px'; panel.style.left = Math.max(8, Math.min(rect.left, vw - rect.width - 8)) + 'px';
             panel.style.width = Math.min(rect.width, vw - 16) + 'px'; panel.style.maxHeight = Math.min(520, Math.max(120, vh - top - 8)) + 'px';
         }
-        function hide() { panel.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); }
+        let suppressFocusRender = false;
+        function hide(restoreFocus = false) {
+            panel.classList.add('hidden');
+            input.setAttribute('aria-expanded', 'false');
+            if (restoreFocus) {
+                suppressFocusRender = true;
+                input.focus();
+            }
+        }
         function render(value) {
             const query = String(value || '').trim();
             if (!query) renderSearchResults(panel, [], '', 0, false, getSuggestions(tools.filter(item => item.featured), procedures, ''));
@@ -262,7 +272,10 @@
         input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list');
         input.setAttribute('aria-controls', 'search-results'); input.setAttribute('aria-haspopup', 'listbox'); input.setAttribute('aria-expanded', 'false');
         input.addEventListener('input', event => render(event.target.value));
-        input.addEventListener('focus', () => render(input.value));
+        input.addEventListener('focus', () => {
+            if (suppressFocusRender) { suppressFocusRender = false; return; }
+            render(input.value);
+        });
         input.addEventListener('keydown', event => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); if (panel.classList.contains('hidden')) render(input.value); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
             if (event.key === 'Enter' && !panel.classList.contains('hidden')) { const first = panel.querySelector('.search-option'); if (first) { event.preventDefault(); first.click(); } }
@@ -270,7 +283,7 @@
         });
         panel.addEventListener('keydown', event => {
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); focusOption(event.key === 'ArrowDown' ? 1 : -1); }
-            if (event.key === 'Escape') { event.preventDefault(); hide(); input.focus(); }
+            if (event.key === 'Escape') { event.preventDefault(); hide(true); }
         });
         panel.addEventListener('click', event => {
             const suggestion = event.target.closest('.search-suggestion');
@@ -283,10 +296,19 @@
                 input.focus(); position();
             }
         });
-        input.addEventListener('blur', () => window.setTimeout(() => { if (!panel.contains(document.activeElement)) hide(); }, 120));
+        // The results panel is portaled to <body>, so treat the input and panel
+        // as one logical search region for pointer and keyboard focus handling.
+        document.addEventListener('pointerdown', event => {
+            if (event.target !== input && !panel.contains(event.target)) hide();
+        });
+        document.addEventListener('focusin', event => {
+            if (event.target !== input && !panel.contains(event.target)) hide();
+        });
         window.addEventListener('scroll', position, { passive: true, capture: true });
         window.addEventListener('resize', position, { passive: true });
-        if (window.visualViewport) { window.visualViewport.addEventListener('resize', position); window.visualViewport.addEventListener('scroll', position); }
-        document.addEventListener('pointerdown', event => { if (event.target !== input && !panel.contains(event.target)) hide(); });
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', position);
+            window.visualViewport.addEventListener('scroll', position);
+        }
     };
 })();
