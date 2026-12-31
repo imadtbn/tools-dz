@@ -1,9 +1,13 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('/');
   await expect(page.locator('#main-search')).toBeVisible();
   await expect.poll(() => page.locator('#main-search').getAttribute('data-search-initialized')).toBe('true');
+  await expect(page.locator('#popular-tools-container .tool-card').first()).toBeVisible();
+  expect(pageErrors).toEqual([]);
 });
 
 async function search(page, query) {
