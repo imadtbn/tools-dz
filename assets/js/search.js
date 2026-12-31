@@ -296,14 +296,29 @@
                 input.focus(); position();
             }
         });
-        // Moving keyboard focus from the input into the result panel must not close it.
-        input.addEventListener('blur', () => window.setTimeout(() => {
-            const active = document.activeElement;
-            if (!panel.contains(active) && active !== input) hide();
-        }, 160));
-        panel.addEventListener('focusout', () => window.setTimeout(() => {
-            if (!panel.contains(document.activeElement) && document.activeElement !== input) hide();
-        }, 160));
+        // A blur callback may run after a new input event and hide fresh results.
+        // Track the render cycle so only the blur that caused the focus transition can close.
+        let renderVersion = 0;
+        const renderCurrent = render;
+        render = function (value) {
+            renderVersion += 1;
+            renderCurrent(value);
+        };
+        input.addEventListener('blur', () => {
+            const blurVersion = renderVersion;
+            window.setTimeout(() => {
+                if (blurVersion !== renderVersion) return;
+                const active = document.activeElement;
+                if (!panel.contains(active) && active !== input) hide();
+            }, 180);
+        });
+        panel.addEventListener('focusout', () => {
+            const blurVersion = renderVersion;
+            window.setTimeout(() => {
+                if (blurVersion !== renderVersion) return;
+                if (!panel.contains(document.activeElement) && document.activeElement !== input) hide();
+            }, 180);
+        });
         window.addEventListener('scroll', position, { passive: true, capture: true });
         window.addEventListener('resize', position, { passive: true });
         if (window.visualViewport) { window.visualViewport.addEventListener('resize', position); window.visualViewport.addEventListener('scroll', position); }
