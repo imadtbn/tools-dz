@@ -8,6 +8,7 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "search-index": "node scripts/generate-search-index.mjs",
     "seo": "node scripts/enhance-seo.mjs",
+    "seo:audit": "node scripts/audit-meta-descriptions.mjs",
     "test": "npm run search-index && npm run validate && npm run test:quran-khatma && npm run test:quran-khatma-page && npm run test:paint-calculator && npm run test:tiles-calculator && npm run test:electricity-calculator && npm run test:social-video-helper && npm run test:search-engine && npm run test:search-index && npm run test:search-links",
     "test:quran-khatma": "node scripts/test-quran-khatma.mjs",
     "test:quran-khatma-page": "node scripts/test-quran-khatma-page.mjs",

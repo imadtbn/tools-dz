@@ -24,6 +24,16 @@ jobs:
         run: npm run sitemap
       - name: Run repository and search regression tests
         run: npm test
+      - name: Audit SEO metadata across HTML pages
+        run: npm run seo:audit
+      - name: Upload SEO audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-metadata-audit-${{ github.run_number }}
+          path: artifacts/seo-audit/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Install Playwright
         run: npm install --no-save --ignore-scripts @playwright/test
       - name: Install Chromium
