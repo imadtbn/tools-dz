@@ -14,7 +14,7 @@ async function walk(dir) {
     if (entry.name === 'node_modules' || entry.name === '.git') continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) files.push(...await walk(full));
-    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html') && !/^google[a-f0-9]+\\.html$/i.test(entry.name)) {
       files.push(path.relative(ROOT, full).split(path.sep).join('/'));
     }
   }
