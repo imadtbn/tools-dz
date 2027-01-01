@@ -85,7 +85,7 @@ const toolsByPath = new Map(toolData.map(item => [item.url.replace(/^\//, ''), i
 const sitemapText = await readFile(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemapText.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(match => match[1]);
 const sitemapPaths = new Set(sitemapUrls.map(url => {
-  try { return new URL(url).pathname.replace(/^\/tools-dz\//, '').replace(/^\/$/, 'index.html'); }
+  try { const relative = new URL(url).pathname.replace(/^\/tools-dz\//, ''); return relative || 'index.html'; }
   catch { return ''; }
 }));
 
